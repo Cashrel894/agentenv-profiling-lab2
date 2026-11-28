@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "campaign": "cache-sweep32-20261128-001-off",
+  "created_at": "2026-11-28T06:02:43.044435+00:00",
+  "profiler": {
+    "head": "cdf9d31e9bc738474641f72a83f08a4fe06cc119",
+    "source_root": "/tmp/agentenv-cache-sweep32.XIoUm2/agentenv-profiler/src",
+    "files": {
+      "agentenv_profiler/__init__.py": "fd8ba4c39ad6bdbbf44ed21ff64b40e446f4159871ea36af4d6541836b17940f",
+      "agentenv_profiler/__main__.py": "ac596919d41906fc1740ae54bc8f3c94fcac9c7c30621083a1c645aed1fc5cbf",
+      "agentenv_profiler/backend.py": "f20f3916cd688f8e93880aa591bc7dbb687360bd557d1f75f030fd0ca4e22ac0",
+      "agentenv_profiler/cache_control.py": "d495759fe7b153fd03671eb82320cb803fd45baf97e83972ce7a88a37c68bfac",
+      "agentenv_profiler/cgroup.py": "ecbbd9a504b50ad4e8cee458ea0d1e6420832a8f698dfbc4d8aba25d77c16871",
+      "agentenv_profiler/cgroup_io.py": "cb38e3e793f01ae58a38d779544453243c20159e444f5719230668f3fc3f2245",
+      "agentenv_profiler/config.py": "00bf80a039a9737f8b25c7385df3a982ba660528ba56287e208d81aa764f92ea",
+      "agentenv_profiler/counter_observation.py": "9c6b8ef6e2a1987b6fec7511669179a69a12fff0c67f14cae4d6961cbed6f64b",
+      "agentenv_profiler/cpu.py": "02e931726b895c30c40b4bc6b83dbb6b520613ef21c33a2b7e2a44f3aa72588f",
+      "agentenv_profiler/host_io.py": "9e4a2249594462dcab395834455143b147902a12aebfbca4ebb8a22a1575ac68",
+      "agentenv_profiler/identity_discovery.py": "fc649ecbcee02a96b19c493177f016b40df730e65303bb9f794ddb9ca3d5dac1",
+      "agentenv_profiler/io.py": "9564a74c4364dd4c65a5c72ea679f4c338827f150af50d5532287332e86cc09d",
+      "agentenv_profiler/metrics.py": "db21f414cc14d405861073f52cff6a0db8438da62d010679fb216739687937e7",
+      "agentenv_profiler/paths.py": "9896916e1fb9593807d2fc9c402129ad0778ca72b91959788f24e7f5c9123cd8",
+      "agentenv_profiler/physical_io.py": "57e22e3abe2e2b89ac36f8ee132de5bd219dfc73227274fd1f7c278de066e350",
+      "agentenv_profiler/plotting.py": "4382576fc3644ef86b16883f0a26d887f29a20a19ffab241d3544ef688751032",
+      "agentenv_profiler/report.py": "88cf5478bdabcff26aee627d7778f77018c61bcb5d03b89743eae1bc07c1ee00",
+      "agentenv_profiler/resources.py": "fdee28c06a55357f798d9337c1dfe10f3f345fa9e96850f787bb15bd24c879d5",
+      "agentenv_profiler/rss_identity.py": "d95ff2cdcefafdb3118bf4087a61c6627ecf069b95f0e2efb51fde4b90ab960d",
+      "agentenv_profiler/rss_integral.py": "1259ac92292d2d4e1350c53d5a24c72054518efd6a58cae3acf050aaa441ce6a",
+      "agentenv_profiler/runner.py": "8a0dbb4b798054741110ebca5961af8080d60c28dc43c20d30c66990de978f0b",
+      "agentenv_profiler/sampling_session.py": "4671cd04b6926c7f79e80318ebd777b2c33810136227c9a834803662c9070a57",
+      "agentenv_profiler/sandbox_cpu.py": "d7fa5f2114eb040675a6e270fdde6c3d801cfa6e6691ee4314ae487248c2cfef",
+      "agentenv_profiler/sandbox_rss.py": "becc666112a07240ecee955416c6fc9c79a38f56619b2937bebb3e8c5650bcec",
+      "agentenv_profiler/viewer.py": "dce73a760ba132f025a5289fac37c555e98975ccf842fd54efb98c13b7444fda",
+      "agentenv_profiler/web/app.js": "a979f9266881f9338ce0a6b1b517f84860024d41b1a8e1d179ee9a57507fed46",
+      "agentenv_profiler/web/index.html": "59a3efd791a4994e74d7446dcf4fd9b1ba29a9fa81e9ef895a9dc984344097fc",
+      "agentenv_profiler/web/style.css": "1f1555a0648934d0d024ce11d49ff3459e738e33b43942c231c23af6f7265850"
+    },
+    "execution": "source import from verified historical snapshot under isolated venv",
+    "analysis_helper": {
+      "path": "/tmp/agentenv-cache-sweep32.XIoUm2/agentenv-profiler/scripts/analyze_cache_experiment.py",
+      "sha256": "f81090a6115ec30de3b25a2ceebc602c946986a5f6439247860c6d044f2dd2d4"
+    }
+  },
+  "agent_sandbox_head": "49e6e70e5d4f42f7deca6b0adbfdad26ec26bf69",
+  "authorization": {
+    "scoped_root": true,
+    "scope": "本轮32并发宿主定时清缓存对照：沿用上次profiler、aenv限额与只读存储核验边界；不重启服务、不修改IOAccounting、不发布。"
+  },
+  "template_id": "01a2204f-c87d-7df0-903e-6d82f36f2c6d",
+  "configs": {
+    "keep_running": {
+      "path": "configs/experiments/cache-sweep32-20261128-001-off/keep_running.toml",
+      "sha256": "16a99be832b942ec0ad09be4e75b37244757152ccf9ceff5c6e4b1a4d0d71a68"
+    },
+    "pause_resume": {
+      "path": "configs/experiments/cache-sweep32-20261128-001-off/pause_resume.toml",
+      "sha256": "bffa1f6b5fb689a8031abd9d614e91b2db2805fdd2cc4890476c5f1938f5d5c2"
+    }
+  },
+  "order": [
+    "keep_running",
+    "pause_resume"
+  ],
+  "attempts_per_mode": 1,
+  "memory_mib": 200704,
+  "sample_intervals_s": {
+    "group": 0.1,
+    "sandbox": 1.0
+  },
+  "thinking_seed": null,
+  "representative_selection_seed": 0,
+  "main_window": {
+    "warmup_after_initial_first_calls_s": 60,
+    "duration_s": 600,
+    "full_900s_results_also_reported": true
+  },
+  "stop_policy": "服务、运行、安全核验或归档失败则停止后续；只在本地保留产物；不补跑",
+  "workload_recipe_sha256": "2732c32fb1707a45252d098cb7e519a7e3a147f0d4f795283d21bd0bc98d147f",
+  "packages": {
+    "anyio": "4.16.0",
+    "attrs": "26.1.0",
+    "bracex": "3.2.2",
+    "certifi": "2026.10.23",
+    "connectrpc": "0.12.1",
+    "e2b": "2.63.0",
+    "e2b-dockerfile-utils": "0.1.1",
+    "h11": "0.16.0",
+    "h2": "4.4.1",
+    "hpack": "4.2.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "hyperframe": "6.1.0",
+    "idna": "3.16",
+    "markdown-it-py": "4.3.0",
+    "mdurl": "0.1.2",
+    "opentelemetry-api": "1.45.2",
+    "packaging": "26.3",
+    "pip": "24.0",
+    "protobuf-py": "0.6.0",
+    "protobuf-py-ext": "0.6.0",
+    "Pygments": "2.21.0",
+    "pyqwest": "0.12.0",
+    "python-dateutil": "4.0.0",
+    "rich": "15.0.0",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "wcmatch": "11.2"
+  },
+  "worker_sha256": "998d07b326e292110496cf1c65f6f0ed3c10a07327b3175b17096e229436d687",
+  "lab_files": {
+    "scripts/run_cache_pair.py": "0d9e774b66b3992583956e5e5281b0ea8b57f364ffb2fcf959e353548fd473c9",
+    "scripts/cache_pair_worker.py": "998d07b326e292110496cf1c65f6f0ed3c10a07327b3175b17096e229436d687",
+    "scripts/sandbox_lifecycle.py": "fa93da34d3ab623aa0f7f822913d415bff6edfc9c76a687706b81dfc1bd0004f",
+    "scripts/preformal_storage.py": "035fbe53eb553aabeba2e5184d1a8cdac001209f7a118a1fee034024c226228f",
+    "scripts/formal_runtime.py": "7c9ae3b444424c7655ce9140645ea8e09c63060cafceaba85c7fe79a4352b1de",
+    "scripts/profiler_patch.py": "40824d979f4555f94bb8cbef918c7ce4a1ea3d26963ce709d502423f169177bf",
+    "scripts/archive_formal.py": "824897e8bc23eb8d6439e42447b7c814db78c320cb2f7526c00401a706c8c048",
+    "scripts/formal_workloads.py": "4de042a8b880f1511994945b96f1e45f75f2f19b745f8a3220da4c59da18d17b",
+    "scripts/analyze_cache_pair.py": "4584023df58b93e476a8fe5e1ab84d55034ac8e17fdc222e95025904bfa6c39d",
+    "scripts/run_cache_sweep.py": "80d35328b16794f3c9213d148ba28a94d0cee819e686c955b19752175046d657"
+  },
+  "analysis_entrypoint": "scripts/analyze_cache_pair.py; frozen sweep adapter",
+  "historical_campaign": "cache-pair64-20261122-001",
+  "historical_template_id": "01a1d3a0-42c8-7a11-a168-5a164b160fc6",
+  "historical_lab_base_commit": "b6e1431a21b46499b85c274d3773081cd11c08b0",
+  "lab_script_source": "Cashrel894/agentenv-profiling-lab@bd3bd22903a038b3dd07356c45d28425e9a6fc9d",
+  "concurrency": 32,
+  "migration_validation": true,
+  "rerun_of": "cache-pair32-envcheck",
+  "host_preflight": {
+    "service": {
+      "at": "2026-11-28T06:02:43.022490+00:00",
+      "health_status": 204,
+      "list_status": 200,
+      "sandboxes_count": 0,
+      "service_pid": 82116,
+      "service_active": "active"
+    },
+    "io_accounting": "yes",
+    "memory_max": "max",
+    "io_stat_readable": true
+  },
+  "baseline_campaign": "cache-pair32-envcheck-rerun",
+  "cache_control": {
+    "host_pre_run_enabled": true,
+    "host_periodic_enabled": false,
+    "host_periodic_interval_s": 30.0
+  }
+}

@@ -1,0 +1,5 @@
+[cache_control] clearing host cache before run
+[cache_control] host cache cleared before run
+[mixed / pause_resume / concurrency=32] started
+[mixed / pause_resume / concurrency=32] time_limit_reached
+Results: /tmp/agentenv-cache-sweep32.XIoUm2/lab/results/experiments/cache-sweep32-20261128-001-5s/pause_resume/raw

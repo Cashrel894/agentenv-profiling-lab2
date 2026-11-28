@@ -1,0 +1,140 @@
+[execution]
+task_counts = { "tbench-ks-solver-cpp" = 8, "gaia-audio-analysis" = 8, "intercode-sql-recovery" = 8, "tbench-data-anonymization" = 8 }
+modes = ["keep_running"]
+thinking_time = { mode = "uniform", min_s = 3.0, max_s = 15.0 }
+repeat = true
+max_duration_s = 900
+sandbox_timeout_s = 3600
+
+[cache_control]
+host_pre_run_enabled = true
+host_periodic_enabled = true
+host_periodic_interval_s = 30.0
+
+[resources]
+cgroup_root = "/sys/fs/cgroup/system.slice/aenv.service"
+memory_mib = 200704
+
+[metrics]
+enabled = ["rss", "io", "cpu", "tool_call_latency"]
+
+[metrics.sandbox]
+enabled = true
+interval_s = 1.0
+
+[metrics.rss]
+interval_s = 0.1
+cgroup_roots = ["/sys/fs/cgroup/system.slice/aenv.service"]
+identity_command_prefix = []
+identity_timeout_s = 5.0
+
+[metrics.io]
+interval_s = 0.1
+cgroup_roots = ["/sys/fs/cgroup/system.slice/aenv.service"]
+identity_command_prefix = []
+identity_timeout_s = 5.0
+
+[metrics.cpu]
+interval_s = 0.1
+cgroup_roots = ["/sys/fs/cgroup/system.slice/aenv.service"]
+identity_command_prefix = []
+identity_timeout_s = 5.0
+per_sandbox = true
+
+[[tasks]]
+id = "tbench-ks-solver-cpp"
+template = "01a2204f-c87d-7df0-903e-6d82f36f2c6d"
+setup = ["set -e\npython3 - <<'PY'\nimport csv, hashlib, json, os, pathlib, platform, subprocess\nimport numpy as np\nmem = int(next(x.split()[1] for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemTotal:')))\nassert os.cpu_count() == 2 and mem >= 3500000\nassert platform.python_version() == '3.10.12' and np.__version__ == '1.21.5'\nassert str(np.fft.rfft(np.zeros(2048, dtype=np.float32)).dtype) == 'complex128'\nassert subprocess.check_output(['g++','-dumpfullversion'],text=True).strip() == '11.4.0'\nassert all(not pathlib.Path(p).exists() for p in ('/tmp/solver','/tmp/solver.cpp','/tmp/gaia_audio','/tmp/intercode_db','/app/data','/app/output'))\nprint('FORMAL_ENV_OK')\nPY\n"]
+
+[[tasks.steps]]
+id = "1_compile_numerical_solver"
+command = "set -e\ncat > /tmp/solver.cpp <<'CPP'\n#include <iostream>\n#include <vector>\n#include <chrono>\n#include <thread>\n#include <numeric>\nint main() {\n    const size_t N = 300000000;\n    std::vector<double> u(N, 0.5);\n    for (size_t i=0; i<N; i+=100000) u[i] += 1.0;\n    const double sum = std::accumulate(u.begin(), u.end(), 0.0);\n    if (u.size()!=N || u.size()*sizeof(double)!=2400000000ULL || sum!=150003000.0) return 2;\n    std::this_thread::sleep_for(std::chrono::milliseconds(1500));\n    std::cout << \"CPP_VERIFY {\\\"elements\\\":300000000,\\\"bytes\\\":2400000000,\\\"sum\\\":150003000}\" << std::endl;\n    return 0;\n}\nCPP\ng++ -O2 /tmp/solver.cpp -o /tmp/solver\nprintf 'CPP_COMPILE_OK\\n'\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "2_execute_high_memory_solver"
+command = "set -e\n/tmp/solver\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "3_verify_conservation_laws"
+command = "set -e\nls -lh /tmp/solver\nrm -f /tmp/solver /tmp/solver.cpp\ntest ! -e /tmp/solver && test ! -e /tmp/solver.cpp\nprintf 'CPP_CLEAN_OK\\n'\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks]]
+id = "gaia-audio-analysis"
+template = "01a2204f-c87d-7df0-903e-6d82f36f2c6d"
+setup = ["set -e\npython3 - <<'PY'\nimport csv, hashlib, json, os, pathlib, platform, subprocess\nimport numpy as np\nmem = int(next(x.split()[1] for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemTotal:')))\nassert os.cpu_count() == 2 and mem >= 3500000\nassert platform.python_version() == '3.10.12' and np.__version__ == '1.21.5'\nassert str(np.fft.rfft(np.zeros(2048, dtype=np.float32)).dtype) == 'complex128'\nassert subprocess.check_output(['g++','-dumpfullversion'],text=True).strip() == '11.4.0'\nassert all(not pathlib.Path(p).exists() for p in ('/tmp/solver','/tmp/solver.cpp','/tmp/gaia_audio','/tmp/intercode_db','/app/data','/app/output'))\nprint('FORMAL_ENV_OK')\nPY\n"]
+
+[[tasks.steps]]
+id = "1_decode_audio_stream"
+command = "set -e\npython3 - <<'PY'\nimport json, pathlib\nimport numpy as np\nroot=pathlib.Path('/tmp/gaia_audio'); root.mkdir(exist_ok=True)\n(root/'result.json').unlink(missing_ok=True)\nnp.random.seed(2026)\nsamples=np.random.randn(48000*300,2).astype(np.float32)\nassert samples.shape==(14400000,2) and samples.nbytes==115200000\nwith (root/'stream.raw').open('wb') as stream: stream.write(samples.tobytes())\nassert (root/'stream.raw').stat().st_size==115200000\nprint('AUDIO_INPUT '+json.dumps({'seed':2026,'bytes':samples.nbytes}))\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "2_stft_spectrogram_and_svd"
+command = "set -e\npython3 - <<'PY'\nimport json, pathlib, time\nimport numpy as np\nroot=pathlib.Path('/tmp/gaia_audio')\nassert (root/'stream.raw').stat().st_size==115200000\nwith (root/'stream.raw').open('rb') as stream:\n    pcm=np.frombuffer(stream.read(),dtype=np.float32).reshape(-1,2)\nchannel_0=pcm[:,0]; frame_len=2048; hop=512\nnum_frames=(len(channel_0)-frame_len)//hop\nframes=np.lib.stride_tricks.sliding_window_view(channel_0[:num_frames*hop+frame_len],frame_len)[::hop]\nfft_matrix=np.fft.rfft(frames,axis=1)\nspectrogram_layers=[np.abs(fft_matrix)*(1.0+k*0.2) for k in range(8)]\nassert pcm.shape==(14400000,2) and frames.shape==(28122,2048)\nassert fft_matrix.shape==(28122,1025) and fft_matrix.dtype==np.complex128\nassert np.isfinite(fft_matrix).all() and len(spectrogram_layers)==8\nfor k, layer in enumerate(spectrogram_layers):\n    assert layer.shape==(28122,1025) and layer.dtype==np.float64 and np.isfinite(layer).all()\n    assert np.allclose(layer[0,:16],np.abs(fft_matrix[0,:16])*(1.0+k*0.2),rtol=1e-12,atol=1e-12)\nrecord={'seed':2026,'pcm_bytes':pcm.nbytes,'frames':[28122,2048],'fft_shape':list(fft_matrix.shape),'fft_dtype':str(fft_matrix.dtype),'fft_bytes':fft_matrix.nbytes,'layer_count':len(spectrogram_layers),'layer_dtype':str(spectrogram_layers[0].dtype),'layer_bytes':sum(x.nbytes for x in spectrogram_layers),'finite':True,'dc':float(fft_matrix[0,0].real),'first_frame_sum':float(frames[0].sum(dtype=np.float64))}\nassert abs(record['dc']-record['first_frame_sum'])<1e-8\n(root/'result.json').write_text(json.dumps(record))\ntime.sleep(1.5)\ndel pcm, channel_0, frames, fft_matrix, spectrogram_layers, layer\nprint('AUDIO_FFT '+json.dumps(record,sort_keys=True))\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "3_export_diarization_timeline"
+command = "set -e\npython3 - <<'PY'\nimport json, pathlib\nroot=pathlib.Path('/tmp/gaia_audio'); result=json.loads((root/'result.json').read_text())\nassert {p.name for p in root.iterdir()}=={'stream.raw','result.json'}\nassert (root/'stream.raw').stat().st_size==115200000\nexpected={'seed':2026,'pcm_bytes':115200000,'frames':[28122,2048],'fft_shape':[28122,1025],'fft_dtype':'complex128','fft_bytes':461200800,'layer_count':8,'layer_dtype':'float64','layer_bytes':1844803200,'finite':True}\nassert all(result.get(k)==v for k,v in expected.items())\nassert abs(result['dc']-result['first_frame_sum'])<1e-8\nprint('AUDIO_VERIFY '+json.dumps(result,sort_keys=True))\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks]]
+id = "intercode-sql-recovery"
+template = "01a2204f-c87d-7df0-903e-6d82f36f2c6d"
+setup = ["set -e\npython3 - <<'PY'\nimport csv, hashlib, json, os, pathlib, platform, subprocess\nimport numpy as np\nmem = int(next(x.split()[1] for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemTotal:')))\nassert os.cpu_count() == 2 and mem >= 3500000\nassert platform.python_version() == '3.10.12' and np.__version__ == '1.21.5'\nassert str(np.fft.rfft(np.zeros(2048, dtype=np.float32)).dtype) == 'complex128'\nassert subprocess.check_output(['g++','-dumpfullversion'],text=True).strip() == '11.4.0'\nassert all(not pathlib.Path(p).exists() for p in ('/tmp/solver','/tmp/solver.cpp','/tmp/gaia_audio','/tmp/intercode_db','/app/data','/app/output'))\nprint('FORMAL_ENV_OK')\nPY\n"]
+
+[[tasks.steps]]
+id = "1_diagnose_torn_pages"
+command = "set -e\npython3 - <<'PY'\nprint('PAGE_DIAGNOSE_OK')\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "2_synthesize_dirty_wal"
+command = "set -e\npython3 - <<'PY'\nfrom pathlib import Path\nroot=Path('/tmp/intercode_db'); root.mkdir(exist_ok=True)\npage=b'PAGE'+b'\\x00'*4092\nwith (root/'dirty_pages.wal').open('wb') as stream:\n    for _ in range(85000): stream.write(page)\nassert (root/'dirty_pages.wal').stat().st_size==348160000\nprint('PAGE_WRITE_OK')\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "3_replay_wal_to_primary"
+command = "set -e\npython3 - <<'PY'\nfrom pathlib import Path\nroot=Path('/tmp/intercode_db')\nwith (root/'dirty_pages.wal').open('rb') as source, (root/'repaired.db').open('wb') as target:\n    while chunk:=source.read(1048576): target.write(chunk)\nassert (root/'repaired.db').stat().st_size==348160000\nprint('PAGE_COPY_OK')\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "4_verify_btree_integrity"
+command = "set -e\npython3 - <<'PY'\nimport hashlib,json\nfrom pathlib import Path\nroot=Path('/tmp/intercode_db')\nassert {p.name for p in root.iterdir()}=={'dirty_pages.wal','repaired.db'}\nresult={}\nfor name in ('dirty_pages.wal','repaired.db'):\n    path=root/name; assert path.stat().st_size==348160000\n    digest=hashlib.sha256()\n    with path.open('rb') as stream:\n        while chunk:=stream.read(1048576): digest.update(chunk)\n    assert digest.hexdigest()=='b2bca0f1ac216dbab5331e46c92fc806aee9676ecb9014ca8922f3df4cdd73e5'\n    result[name]={'bytes':path.stat().st_size,'sha256':digest.hexdigest()}\nprint('PAGE_VERIFY '+json.dumps(result,sort_keys=True))\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks]]
+id = "tbench-data-anonymization"
+template = "01a2204f-c87d-7df0-903e-6d82f36f2c6d"
+setup = ["set -e\npython3 - <<'PY'\nimport csv, hashlib, json, os, pathlib, platform, subprocess\nimport numpy as np\nmem = int(next(x.split()[1] for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemTotal:')))\nassert os.cpu_count() == 2 and mem >= 3500000\nassert platform.python_version() == '3.10.12' and np.__version__ == '1.21.5'\nassert str(np.fft.rfft(np.zeros(2048, dtype=np.float32)).dtype) == 'complex128'\nassert subprocess.check_output(['g++','-dumpfullversion'],text=True).strip() == '11.4.0'\nassert all(not pathlib.Path(p).exists() for p in ('/tmp/solver','/tmp/solver.cpp','/tmp/gaia_audio','/tmp/intercode_db','/app/data','/app/output'))\nprint('FORMAL_ENV_OK')\nPY\n"]
+
+[[tasks.steps]]
+id = "1_deploy_and_generate_dataset"
+command = "set -e\npython3 - <<'PY'\nfrom pathlib import Path\nsource=Path('/app/data'); source.mkdir(parents=True,exist_ok=True)\ntarget=Path('/app/output'); target.mkdir(parents=True,exist_ok=True)\nheader='id,name,email,ssn,credit_card,address,balance\\n'\nline='123456,Customer_Alpha,alpha@example.org,123-45-6789,4111-2222-3333-4444,123 Main Street Springfield,9876.54\\n'\nblock=line*1000\nfor table in range(4):\n    with (source/f'customer_table_{table}.csv').open('w') as stream:\n        stream.write(header)\n        for _ in range(250): stream.write(block)\nassert {p.name for p in source.iterdir()}=={f'customer_table_{n}.csv' for n in range(4)}\nprint('CSV_INPUT_OK')\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "2_execute_stream_anonymization"
+command = "set -e\npython3 - <<'PY'\nimport hashlib\nfrom pathlib import Path\nsource=Path('/app/data'); target=Path('/app/output')\nassert {p.name for p in source.iterdir()}=={f'customer_table_{n}.csv' for n in range(4)}\nfor table in range(4):\n    count=0\n    with (source/f'customer_table_{table}.csv').open() as fin, (target/f'masked_customer_table_{table}.csv').open('w') as fout:\n        header=next(fin); assert header=='id,name,email,ssn,credit_card,address,balance\\n'; fout.write(header)\n        for line in fin:\n            parts=line.strip().split(','); assert len(parts)==7\n            parts[2]=parts[2][:3]+'***@masked.org'\n            parts[3]=hashlib.sha256(b'agent_sandbox_salt_key_2026'+parts[3].encode()).hexdigest()[:12]\n            parts[4]='****-****-****-'+parts[4][-4:]\n            fout.write(','.join(parts)+'\\n'); count+=1\n    assert count==250000\nprint('CSV_TRANSFORM_OK')\nPY\n"
+timeout_s = 300
+expected_exit_code = 0
+
+[[tasks.steps]]
+id = "3_verify_integrity_hashes"
+command = "set -e\npython3 - <<'PY'\nimport hashlib,json\nfrom pathlib import Path\nheader=b'id,name,email,ssn,credit_card,address,balance\\n'\nrows={'input':b'123456,Customer_Alpha,alpha@example.org,123-45-6789,4111-2222-3333-4444,123 Main Street Springfield,9876.54\\n','output':b'123456,Customer_Alpha,alp***@masked.org,b67feb000c02,****-****-****-4444,123 Main Street Springfield,9876.54\\n'}\nexpected={'input':(27000046,'e99db9f16215ea9e925db4c2f277ef6ed571bc358720311a5cfbfceeb85dec41'),'output':(27250046,'d289a6d6f0a8ccb4ddfab1763762f9bc9c23d5e047b2ea6921b370045079914a')}\nresult={}\nfor kind,directory,prefix in (('input','/app/data',''),('output','/app/output','masked_')):\n    root=Path(directory); names={f'{prefix}customer_table_{n}.csv' for n in range(4)}\n    assert {p.name for p in root.iterdir()}==names\n    for name in sorted(names):\n        path=root/name; assert path.stat().st_size==expected[kind][0]\n        digest=hashlib.sha256(); count=0\n        with path.open('rb') as stream:\n            first=next(stream); assert first==header; digest.update(first)\n            for line in stream:\n                assert line==rows[kind] and len(line.rstrip(b'\\n').split(b','))==7\n                digest.update(line); count+=1\n        assert count==250000 and digest.hexdigest()==expected[kind][1]\n        result[name]={'rows':count,'bytes':path.stat().st_size,'sha256':digest.hexdigest()}\nprint('CSV_VERIFY '+json.dumps(result,sort_keys=True))\nPY\n"
+timeout_s = 300
+expected_exit_code = 0

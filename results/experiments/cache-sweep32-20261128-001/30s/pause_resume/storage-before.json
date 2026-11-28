@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "started_unix_ns": 1795854221259504808,
+  "complete": true,
+  "no_residue": true,
+  "errors": [],
+  "per_id": {},
+  "locations": {
+    "repository": {
+      "configured_path": "/data/aenv/snapshot-store",
+      "resolved_path": "/data/aenv/snapshot-store",
+      "device_id": 64512,
+      "inode": 7340102,
+      "on_data_device": true
+    },
+    "local_cache": {
+      "configured_path": "/data/aenv/snapshot-local-cache",
+      "resolved_path": "/data/aenv/snapshot-local-cache",
+      "device_id": 64512,
+      "inode": 7340078,
+      "on_data_device": true
+    },
+    "persisted_sandboxes": {
+      "configured_path": "/data/aenv/persisted-sandboxes",
+      "resolved_path": "/data/aenv/persisted-sandboxes",
+      "device_id": 64512,
+      "inode": 7340079,
+      "on_data_device": true
+    }
+  },
+  "coverage": {
+    "logical_records": "All column families through one isolated secondary catch-up and exhaustive logical iteration",
+    "artifacts": "exact owned-ID directory trees only",
+    "repository_cache": "names/metadata and bounded known host JSON references only",
+    "unattributed_global_retention": "not classified as owned sandbox residue",
+    "consistency": "non-atomic filesystem observation; detected races are explicit errors",
+    "byte_accounting": "st_size and st_blocks*512, including directories; deduplicate device/inode"
+  },
+  "rocksdb_reader": {
+    "python_executable": "/tmp/agentenv-cache-sweep32.XIoUm2/lab/.venv/bin/python",
+    "modules": {
+      "rocksdb": false,
+      "rocksdict": false,
+      "plyvel": false
+    },
+    "libraries": {
+      "rocksdb": [],
+      "leveldb": []
+    },
+    "executables": {
+      "ldb": null,
+      "rocksdb_dump": null,
+      "sst_dump": null
+    },
+    "opened_database": true,
+    "logical_getter": "secondary_complete",
+    "binding_version": null,
+    "official_api_reference": "https://github.com/facebook/rocksdb/blob/main/include/rocksdb/db.h",
+    "open_for_read_only_rejected": "Undefined behavior alongside a live Open writer, per db.h.",
+    "secondary_authorization": "New isolated state/log directory alongside the new result JSON only."
+  },
+  "data_device": {
+    "path": "/data",
+    "device_id": 64512,
+    "major": 252,
+    "minor": 0
+  },
+  "observations": {
+    "repository": {
+      "status": "present",
+      "complete": true,
+      "entries": [
+        {
+          "path": "/data/aenv/snapshot-store",
+          "resolved_path": "/data/aenv/snapshot-store",
+          "device_id": 64512,
+          "inode": 7340102,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834089687519553,
+          "ctime_ns": 1795834089687519553
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository",
+          "resolved_path": "/data/aenv/snapshot-store/repository",
+          "device_id": 64512,
+          "inode": 7340107,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834093990481262,
+          "ctime_ns": 1795834093990481262
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog",
+          "device_id": 64512,
+          "inode": 7340108,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834089687519553,
+          "ctime_ns": 1795834089687519553
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/aliases",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/aliases",
+          "device_id": 64512,
+          "inode": 7340112,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838429310207302,
+          "ctime_ns": 1795838429310207302
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/aliases/cache-pair32-envcheck",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/aliases/cache-pair32-envcheck",
+          "device_id": 64512,
+          "inode": 7340125,
+          "kind": "file",
+          "logical_bytes": 38,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838429310207302,
+          "ctime_ns": 1795838429310207302
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/aliases/cache-pair32-envcheck.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/aliases/cache-pair32-envcheck.lock",
+          "device_id": 64512,
+          "inode": 7340115,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838429310207302,
+          "ctime_ns": 1795838429310207302
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/aliases/ubuntu-vmgenid-v2.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/aliases/ubuntu-vmgenid-v2.lock",
+          "device_id": 64512,
+          "inode": 7340154,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837271186298429,
+          "ctime_ns": 1795837271186298429
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/aliases/ubuntu-vmgenid.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/aliases/ubuntu-vmgenid.lock",
+          "device_id": 64512,
+          "inode": 7340157,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837268534321739,
+          "ctime_ns": 1795837268534321739
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/aliases/ubuntu.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/aliases/ubuntu.lock",
+          "device_id": 64512,
+          "inode": 7340113,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837312924931548,
+          "ctime_ns": 1795837312924931548
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records",
+          "device_id": 64512,
+          "inode": 7340109,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445262069419,
+          "ctime_ns": 1795838445262069419
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a2200d-90d8-7b63-a66d-78c88b535318.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records/01a2200d-90d8-7b63-a66d-78c88b535318.lock",
+          "device_id": 64512,
+          "inode": 7340110,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837263147369082,
+          "ctime_ns": 1795837263147369082
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a2202f-4bb6-7f40-9915-a43faa89e9ab.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records/01a2202f-4bb6-7f40-9915-a43faa89e9ab.lock",
+          "device_id": 64512,
+          "inode": 7340104,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837268534321739,
+          "ctime_ns": 1795837268534321739
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a22033-4d7a-7711-b259-95986119564b.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records/01a22033-4d7a-7711-b259-95986119564b.lock",
+          "device_id": 64512,
+          "inode": 7340097,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837271186298429,
+          "ctime_ns": 1795837271186298429
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a2203e-3d1f-7081-a097-9a4f42d900b5.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records/01a2203e-3d1f-7081-a097-9a4f42d900b5.lock",
+          "device_id": 64512,
+          "inode": 7340103,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837312924931548,
+          "ctime_ns": 1795837312924931548
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json",
+          "device_id": 64512,
+          "inode": 7340170,
+          "kind": "file",
+          "logical_bytes": 2581,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445262069419,
+          "ctime_ns": 1795838445262069419
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a2204f-c87d-7df0-903e-6d82f36f2c6d.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/catalog/records/01a2204f-c87d-7df0-903e-6d82f36f2c6d.lock",
+          "device_id": 64512,
+          "inode": 7340105,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445261069428,
+          "ctime_ns": 1795838445261069428
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers",
+          "device_id": 64512,
+          "inode": 7340129,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838444776073620,
+          "ctime_ns": 1795838444776073620
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_04ad3d3c3164e070498ac4356dad97431202a23e04c8b1d1c69701c102dad05f.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_04ad3d3c3164e070498ac4356dad97431202a23e04c8b1d1c69701c102dad05f.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340201,
+          "kind": "file",
+          "logical_bytes": 86986752,
+          "allocated_bytes": 86986752,
+          "mtime_ns": 1795837280756214309,
+          "ctime_ns": 1795837280934212744
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_08d82dc22f807bf4f920878498302ed802c5d98e2cf0d258ec2dd22ab2d9cc67.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_08d82dc22f807bf4f920878498302ed802c5d98e2cf0d258ec2dd22ab2d9cc67.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340161,
+          "kind": "file",
+          "logical_bytes": 350384128,
+          "allocated_bytes": 350384128,
+          "mtime_ns": 1795838443289086473,
+          "ctime_ns": 1795838445262069419
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_14a713e78301c86fd232d0acdec60f3d29ed43cb548c16c22b76843ffd7403e2.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_14a713e78301c86fd232d0acdec60f3d29ed43cb548c16c22b76843ffd7403e2.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340174,
+          "kind": "file",
+          "logical_bytes": 28672,
+          "allocated_bytes": 28672,
+          "mtime_ns": 1795836564149517234,
+          "ctime_ns": 1795836564304515873
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_304a7f65b00e3c3ddbcdb93aa768e567ccacbc309f2b4ddd8d2077ec8bdce5cd.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_304a7f65b00e3c3ddbcdb93aa768e567ccacbc309f2b4ddd8d2077ec8bdce5cd.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340189,
+          "kind": "file",
+          "logical_bytes": 86294528,
+          "allocated_bytes": 86294528,
+          "mtime_ns": 1795836564148517243,
+          "ctime_ns": 1795836564304515873
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_374c5af698646b32926f9aa348aee1e4d2422d5052917004291ce544389e2d0c.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_374c5af698646b32926f9aa348aee1e4d2422d5052917004291ce544389e2d0c.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340130,
+          "kind": "file",
+          "logical_bytes": 160517120,
+          "allocated_bytes": 160518144,
+          "mtime_ns": 1795834093047489654,
+          "ctime_ns": 1795834093990481262
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_4b3fd52f9d2963bee549b9ac18479ebafba87c8d93a6dde77acf1a0eba9732a9.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_4b3fd52f9d2963bee549b9ac18479ebafba87c8d93a6dde77acf1a0eba9732a9.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340132,
+          "kind": "file",
+          "logical_bytes": 28672,
+          "allocated_bytes": 28672,
+          "mtime_ns": 1795834093957481556,
+          "ctime_ns": 1795834094202479376
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_5bb50079a47cfbc665069478389b652a7366c0ea37b8133dbdf1e60d57a0f4df.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_5bb50079a47cfbc665069478389b652a7366c0ea37b8133dbdf1e60d57a0f4df.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340208,
+          "kind": "file",
+          "logical_bytes": 909606912,
+          "allocated_bytes": 909611008,
+          "mtime_ns": 1795838443288086482,
+          "ctime_ns": 1795838445262069419
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_6ebfe1f163a6fc535c83407dbf79b831bf1380ca36f6b019658d049838e28975.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_6ebfe1f163a6fc535c83407dbf79b831bf1380ca36f6b019658d049838e28975.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340151,
+          "kind": "file",
+          "logical_bytes": 84590592,
+          "allocated_bytes": 84590592,
+          "mtime_ns": 1795834093956481565,
+          "ctime_ns": 1795834094202479376
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_f144b983120a562357999a080375100bc397bac7f99cb68bf2dc330e5f137e58.overlaybd.commit",
+          "resolved_path": "/data/aenv/snapshot-store/repository/managed-layers/sha256_f144b983120a562357999a080375100bc397bac7f99cb68bf2dc330e5f137e58.overlaybd.commit",
+          "device_id": 64512,
+          "inode": 7340139,
+          "kind": "file",
+          "logical_bytes": 28672,
+          "allocated_bytes": 28672,
+          "mtime_ns": 1795837280757214300,
+          "ctime_ns": 1795837280934212744
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots",
+          "device_id": 64512,
+          "inode": 7340119,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445261069428,
+          "ctime_ns": 1795838445261069428
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d",
+          "device_id": 64512,
+          "inode": 7340158,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445261069428,
+          "ctime_ns": 1795838445261069428
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d/firecracker-manifest.json",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d/firecracker-manifest.json",
+          "device_id": 64512,
+          "inode": 7340159,
+          "kind": "file",
+          "logical_bytes": 243,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445261069428,
+          "ctime_ns": 1795838445261069428
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d/vm_state.bin",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d/vm_state.bin",
+          "device_id": 64512,
+          "inode": 7340205,
+          "kind": "file",
+          "logical_bytes": 44414,
+          "allocated_bytes": 45056,
+          "mtime_ns": 1795838442603092402,
+          "ctime_ns": 1795838445262069419
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs",
+          "device_id": 64512,
+          "inode": 7340120,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445263069410,
+          "ctime_ns": 1795838445263069410
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2200d-90d8-7b63-a66d-78c88b535318.json.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2200d-90d8-7b63-a66d-78c88b535318.json.lock",
+          "device_id": 64512,
+          "inode": 7340121,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837263147369082,
+          "ctime_ns": 1795837263147369082
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2202f-4bb6-7f40-9915-a43faa89e9ab.json.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2202f-4bb6-7f40-9915-a43faa89e9ab.json.lock",
+          "device_id": 64512,
+          "inode": 7340173,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837268534321739,
+          "ctime_ns": 1795837268534321739
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a22033-4d7a-7711-b259-95986119564b.json.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a22033-4d7a-7711-b259-95986119564b.json.lock",
+          "device_id": 64512,
+          "inode": 7340184,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837271186298429,
+          "ctime_ns": 1795837271186298429
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2203e-3d1f-7081-a097-9a4f42d900b5.json.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2203e-3d1f-7081-a097-9a4f42d900b5.json.lock",
+          "device_id": 64512,
+          "inode": 7340192,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795837312924931548,
+          "ctime_ns": 1795837312924931548
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json",
+          "device_id": 64512,
+          "inode": 7340114,
+          "kind": "file",
+          "logical_bytes": 60190,
+          "allocated_bytes": 61440,
+          "mtime_ns": 1795838445263069410,
+          "ctime_ns": 1795838445263069410
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json.lock",
+          "resolved_path": "/data/aenv/snapshot-store/repository/snapshots/build-logs/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json.lock",
+          "device_id": 64512,
+          "inode": 7340203,
+          "kind": "file",
+          "logical_bytes": 5,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838445263069410,
+          "ctime_ns": 1795838445263069410
+        }
+      ],
+      "totals": {
+        "logical_bytes": 1678610448,
+        "allocated_bytes": 1678684160,
+        "unique_inodes": 37
+      },
+      "observed_partial_totals": null,
+      "matches": {},
+      "reference_files": [
+        {
+          "path": "/data/aenv/snapshot-store/repository/catalog/records/01a2204f-c87d-7df0-903e-6d82f36f2c6d.json",
+          "complete": true
+        },
+        {
+          "path": "/data/aenv/snapshot-store/repository/snapshots/01a2204f-c87d-7df0-903e-6d82f36f2c6d/firecracker-manifest.json",
+          "complete": true
+        }
+      ]
+    },
+    "local_cache": {
+      "status": "present",
+      "complete": true,
+      "entries": [
+        {
+          "path": "/data/aenv/snapshot-local-cache",
+          "resolved_path": "/data/aenv/snapshot-local-cache",
+          "device_id": 64512,
+          "inode": 7340078,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834117940268136,
+          "ctime_ns": 1795834117940268136
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime",
+          "device_id": 64512,
+          "inode": 7340124,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838462951916512,
+          "ctime_ns": 1795838462951916512
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318",
+          "device_id": 64512,
+          "inode": 7340140,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834117941268127,
+          "ctime_ns": 1795834117941268127
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/memory",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/memory",
+          "device_id": 64512,
+          "inode": 7340141,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834117940268136,
+          "ctime_ns": 1795834117940268136
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/memory/image.json",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/memory/image.json",
+          "device_id": 64512,
+          "inode": 7340143,
+          "kind": "file",
+          "logical_bytes": 598,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834117940268136,
+          "ctime_ns": 1795834117940268136
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/rootfs",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/rootfs",
+          "device_id": 64512,
+          "inode": 7340144,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834117941268127,
+          "ctime_ns": 1795834117941268127
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/rootfs/image.json",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2200d-90d8-7b63-a66d-78c88b535318/rootfs/image.json",
+          "device_id": 64512,
+          "inode": 7340145,
+          "kind": "file",
+          "logical_bytes": 1061,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834117941268127,
+          "ctime_ns": 1795834117941268127
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b",
+          "device_id": 64512,
+          "inode": 7340169,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836608088131117,
+          "ctime_ns": 1795836608088131117
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/memory",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/memory",
+          "device_id": 64512,
+          "inode": 7340175,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836608088131117,
+          "ctime_ns": 1795836608088131117
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/memory/image.json",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/memory/image.json",
+          "device_id": 64512,
+          "inode": 7340176,
+          "kind": "file",
+          "logical_bytes": 598,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836608088131117,
+          "ctime_ns": 1795836608088131117
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/rootfs",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/rootfs",
+          "device_id": 64512,
+          "inode": 7340177,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836608088131117,
+          "ctime_ns": 1795836608088131117
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/rootfs/image.json",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a22033-4d7a-7711-b259-95986119564b/rootfs/image.json",
+          "device_id": 64512,
+          "inode": 7340178,
+          "kind": "file",
+          "logical_bytes": 1061,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836608088131117,
+          "ctime_ns": 1795836608088131117
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d",
+          "device_id": 64512,
+          "inode": 7340131,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838462951916512,
+          "ctime_ns": 1795838462951916512
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/memory",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/memory",
+          "device_id": 64512,
+          "inode": 7340138,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838462951916512,
+          "ctime_ns": 1795838462951916512
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/memory/image.json",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/memory/image.json",
+          "device_id": 64512,
+          "inode": 7340171,
+          "kind": "file",
+          "logical_bytes": 599,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838462951916512,
+          "ctime_ns": 1795838462951916512
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/rootfs",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/rootfs",
+          "device_id": 64512,
+          "inode": 7340172,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838462951916512,
+          "ctime_ns": 1795838462951916512
+        },
+        {
+          "path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/rootfs/image.json",
+          "resolved_path": "/data/aenv/snapshot-local-cache/runtime/01a2204f-c87d-7df0-903e-6d82f36f2c6d/rootfs/image.json",
+          "device_id": 64512,
+          "inode": 7340180,
+          "kind": "file",
+          "logical_bytes": 1065,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795838462951916512,
+          "ctime_ns": 1795838462951916512
+        }
+      ],
+      "totals": {
+        "logical_bytes": 50038,
+        "allocated_bytes": 69632,
+        "unique_inodes": 17
+      },
+      "observed_partial_totals": null,
+      "matches": {},
+      "reference_files": []
+    },
+    "records_db": {
+      "status": "present",
+      "complete": true,
+      "entries": [
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db",
+          "device_id": 64512,
+          "inode": 7340080,
+          "kind": "directory",
+          "logical_bytes": 4096,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795850573411784776,
+          "ctime_ns": 1795850573411784776
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/000008.sst",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/000008.sst",
+          "device_id": 64512,
+          "inode": 7340146,
+          "kind": "file",
+          "logical_bytes": 1493,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836262882185832,
+          "ctime_ns": 1795836262882185832
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/000017.log",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/000017.log",
+          "device_id": 64512,
+          "inode": 7347505,
+          "kind": "file",
+          "logical_bytes": 38732721,
+          "allocated_bytes": 38739968,
+          "mtime_ns": 1795854206111597687,
+          "ctime_ns": 1795854206111597687
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/000018.sst",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/000018.sst",
+          "device_id": 64512,
+          "inode": 7347506,
+          "kind": "file",
+          "logical_bytes": 336689,
+          "allocated_bytes": 339968,
+          "mtime_ns": 1795850573366785148,
+          "ctime_ns": 1795850573366785148
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/CURRENT",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/CURRENT",
+          "device_id": 64512,
+          "inode": 7340165,
+          "kind": "file",
+          "logical_bytes": 16,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795836542272709353,
+          "ctime_ns": 1795836542272709353
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/IDENTITY",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/IDENTITY",
+          "device_id": 64512,
+          "inode": 7340083,
+          "kind": "file",
+          "logical_bytes": 36,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795834034935006775,
+          "ctime_ns": 1795834034935006775
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/LOCK",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/LOCK",
+          "device_id": 64512,
+          "inode": 7340082,
+          "kind": "file",
+          "logical_bytes": 0,
+          "allocated_bytes": 0,
+          "mtime_ns": 1795834034935006775,
+          "ctime_ns": 1795834034935006775
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/LOG",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/LOG",
+          "device_id": 64512,
+          "inode": 7340162,
+          "kind": "file",
+          "logical_bytes": 76450,
+          "allocated_bytes": 81920,
+          "mtime_ns": 1795853944390774368,
+          "ctime_ns": 1795853944390774368
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/LOG.old.1795836262881390",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/LOG.old.1795836262881390",
+          "device_id": 64512,
+          "inode": 7340081,
+          "kind": "file",
+          "logical_bytes": 39287,
+          "allocated_bytes": 40960,
+          "mtime_ns": 1795836262760186918,
+          "ctime_ns": 1795836262881185842
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/LOG.old.1795836542270854",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/LOG.old.1795836542270854",
+          "device_id": 64512,
+          "inode": 7340077,
+          "kind": "file",
+          "logical_bytes": 34810,
+          "allocated_bytes": 36864,
+          "mtime_ns": 1795836542154710389,
+          "ctime_ns": 1795836542269709380
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/MANIFEST-000014",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/MANIFEST-000014",
+          "device_id": 64512,
+          "inode": 7340164,
+          "kind": "file",
+          "logical_bytes": 482,
+          "allocated_bytes": 4096,
+          "mtime_ns": 1795850573402784850,
+          "ctime_ns": 1795850573402784850
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/OPTIONS-000012",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/OPTIONS-000012",
+          "device_id": 64512,
+          "inode": 7340088,
+          "kind": "file",
+          "logical_bytes": 7733,
+          "allocated_bytes": 8192,
+          "mtime_ns": 1795836262884185815,
+          "ctime_ns": 1795836262884185815
+        },
+        {
+          "path": "/data/aenv/persisted-sandboxes/records.db/OPTIONS-000016",
+          "resolved_path": "/data/aenv/persisted-sandboxes/records.db/OPTIONS-000016",
+          "device_id": 64512,
+          "inode": 7340149,
+          "kind": "file",
+          "logical_bytes": 7733,
+          "allocated_bytes": 8192,
+          "mtime_ns": 1795836542272709353,
+          "ctime_ns": 1795836542273709345
+        }
+      ],
+      "totals": {
+        "logical_bytes": 39241546,
+        "allocated_bytes": 39276544,
+        "unique_inodes": 13
+      },
+      "observed_partial_totals": null,
+      "matches": {},
+      "reference_files": []
+    }
+  },
+  "all_observed_inode_totals": {
+    "complete": true,
+    "totals": {
+      "unique_inodes": 67,
+      "logical_bytes": 1717902032,
+      "allocated_bytes": 1718030336
+    },
+    "observed_partial_totals": null,
+    "scope": "observed metadata across all roots, not owned-only bytes"
+  },
+  "filesystem_complete": true,
+  "logical_records": {
+    "complete": true,
+    "opened_database": true,
+    "closed": true,
+    "source_path": "/data/aenv/persisted-sandboxes/records.db",
+    "secondary_path": "/tmp/agentenv-cache-sweep32.XIoUm2/lab/results/experiments/cache-sweep32-20261128-001-30s/pause_resume/.storage-secondary-22e46c20fb044ba3b764f000175ae1d7",
+    "column_families": [
+      {
+        "name": "default",
+        "complete": true,
+        "live_records": 0,
+        "observed_records": 0,
+        "unknown_encoding_records": 0,
+        "formats": {}
+      }
+    ],
+    "matches": {},
+    "access_type": "native_secondary",
+    "raw_mode": true,
+    "max_open_files": -1,
+    "primary_write_lock_requested": false,
+    "catch_up_calls": 1,
+    "catch_up_success": true,
+    "all_column_families_empty": true,
+    "total_live_records": 0,
+    "read_started_monotonic_ns": 259999686673580,
+    "read_finished_monotonic_ns": 259999791965545,
+    "c_api_reference": "https://github.com/facebook/rocksdb/blob/v8.9.1/include/rocksdb/c.h",
+    "python_constructor_called": false,
+    "consistency": "One native secondary catch-up; no subsequent refresh during exhaustive CF scans.",
+    "encoding_policy": "UUID text, JSON-confirmed UUID16/text IDs, ordinary JSON object values; unknown codecs fail closed.",
+    "native_libraries": [
+      {
+        "path": "/tmp/agentenv-repro32.SR78AU/venv/lib/rocksdb-observer/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+        "sha256": "288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75"
+      },
+      {
+        "path": "/tmp/agentenv-repro32.SR78AU/venv/lib/rocksdb-observer/usr/lib/x86_64-linux-gnu/libsnappy.so.1.1.10",
+        "sha256": "955acc8eec21bea1fe890ebf75e73d1c94438264d55e042c10ad1a7a57c2e065"
+      },
+      {
+        "path": "/tmp/agentenv-repro32.SR78AU/venv/lib/rocksdb-observer/usr/lib/x86_64-linux-gnu/librocksdb.so.8.9.1",
+        "sha256": "5e5c1b9f0adf5eef29131d8957089601b71ca9f2d9092831030bafc30e6861a6"
+      }
+    ],
+    "primary_options": {
+      "source_file": "/data/aenv/persisted-sandboxes/records.db/OPTIONS-000016",
+      "rocksdb_versions": [
+        "10.4.2"
+      ],
+      "comparators": [
+        "leveldb.BytewiseComparator"
+      ],
+      "table_format_versions": [
+        6
+      ],
+      "reader_version": "8.9.1",
+      "reader_supported_table_format_max": 6,
+      "format_compatibility_reference": "https://github.com/facebook/rocksdb/blob/v8.9.1/table/format.h#L155",
+      "newer_primary_feature_policy": "Any open/catch-up/iterator error fails closed; no retry or error suppression."
+    },
+    "column_family_names": [
+      "default"
+    ],
+    "caught_up_unix_ns": 1795854221366946485,
+    "sequence_number": 47881
+  },
+  "finished_unix_ns": 1795854221374386444
+}

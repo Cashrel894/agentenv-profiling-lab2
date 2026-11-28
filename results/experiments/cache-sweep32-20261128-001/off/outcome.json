@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-11-28T06:02:43.420764+00:00",
+  "attempted": [
+    "keep_running",
+    "pause_resume"
+  ],
+  "not_executed": [],
+  "completed": true,
+  "error": null,
+  "finished_at": "2026-11-28T06:33:17.539801+00:00"
+}

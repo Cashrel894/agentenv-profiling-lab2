@@ -1,0 +1,20 @@
+开始唯一一次 keep_running，900秒业务预算，清理和归档另计
+[keep_running] [cache_control] clearing host cache before run
+[keep_running] [cache_control] host cache cleared before run
+[keep_running] [mixed / keep_running / concurrency=32] started
+[keep_running] [mixed / keep_running / concurrency=32] time_limit_reached
+[keep_running] Results: /tmp/agentenv-cache-sweep32.XIoUm2/lab/results/experiments/cache-sweep32-20261128-001-1s/keep_running/raw
+[keep_running] 开始归档与逐文件核验
+[keep_running] 归档通过：2033文件／1分片
+{"mode": "keep_running", "safety_passed": true, "business_passed": true, "owned_ids": 1080, "returncode": 0}
+开始唯一一次 pause_resume，900秒业务预算，清理和归档另计
+[pause_resume] [cache_control] clearing host cache before run
+[pause_resume] [cache_control] host cache cleared before run
+[pause_resume] [mixed / pause_resume / concurrency=32] started
+[pause_resume] [mixed / pause_resume / concurrency=32] time_limit_reached
+[pause_resume] Results: /tmp/agentenv-cache-sweep32.XIoUm2/lab/results/experiments/cache-sweep32-20261128-001-1s/pause_resume/raw
+[pause_resume] 开始归档与逐文件核验
+[pause_resume] 归档通过：1977文件／1分片
+{"mode": "pause_resume", "safety_passed": true, "business_passed": true, "owned_ids": 1052, "returncode": 0}
+{"keep_running": {"certified": true, "errors": []}, "pause_resume": {"certified": true, "errors": []}}
+{"started_at": "2026-11-28T06:34:05.954525+00:00", "attempted": ["keep_running", "pause_resume"], "not_executed": [], "completed": true, "error": null, "finished_at": "2026-11-28T07:04:44.958362+00:00"}

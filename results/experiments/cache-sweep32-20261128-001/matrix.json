@@ -1,0 +1,368 @@
+{
+  "outcome": {
+    "started_at": "2026-11-28T06:02:43.028234+00:00",
+    "attempted_pairs": [
+      "off",
+      "1s",
+      "5s",
+      "10s",
+      "30s"
+    ],
+    "error": null,
+    "finished_at": "2026-11-28T08:39:48.147962+00:00",
+    "verified_runs": 10,
+    "completed": true
+  },
+  "runs": [
+    {
+      "period": "off",
+      "mode": "keep_running",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3584,
+      "periodic": {
+        "events": 0,
+        "success": 0,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 0,
+          "mean": null,
+          "min": null,
+          "max": null,
+          "p50": null,
+          "p95": null
+        },
+        "duration_s": {
+          "n": 0,
+          "mean": null,
+          "min": null,
+          "max": null,
+          "p50": null,
+          "p95": null
+        },
+        "missed": 0
+      },
+      "errors": [],
+      "throughput": 4.003333333333333,
+      "latency_ms": 1666.9554599455296,
+      "rss_mib": 24722.847365134916,
+      "cpu_s": 4549.235752635979
+    },
+    {
+      "period": "off",
+      "mode": "pause_resume",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3402,
+      "periodic": {
+        "events": 0,
+        "success": 0,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 0,
+          "mean": null,
+          "min": null,
+          "max": null,
+          "p50": null,
+          "p95": null
+        },
+        "duration_s": {
+          "n": 0,
+          "mean": null,
+          "min": null,
+          "max": null,
+          "p50": null,
+          "p95": null
+        },
+        "missed": 0
+      },
+      "errors": [],
+      "throughput": 3.765,
+      "latency_ms": 2043.614393005035,
+      "rss_mib": 13237.022991090373,
+      "cpu_s": 6483.747128036819
+    },
+    {
+      "period": "1s",
+      "mode": "keep_running",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3430,
+      "periodic": {
+        "events": 874,
+        "success": 874,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 873,
+          "mean": 1.030928641392905,
+          "min": 0.9980798640171997,
+          "max": 2.0009776699880604,
+          "p50": 1.0000014940160327,
+          "p95": 1.0012564101954922
+        },
+        "duration_s": {
+          "n": 874,
+          "mean": 0.44768947789284214,
+          "min": 0.05053718399722129,
+          "max": 1.6829645080142654,
+          "p50": 0.3969677284912905,
+          "p95": 0.8941771322002744
+        },
+        "missed": 27
+      },
+      "errors": [],
+      "throughput": 3.82,
+      "latency_ms": 2066.9753950841605,
+      "rss_mib": 25507.287721036795,
+      "cpu_s": 5332.234903407162
+    },
+    {
+      "period": "1s",
+      "mode": "pause_resume",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3320,
+      "periodic": {
+        "events": 63,
+        "success": 63,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 62,
+          "mean": 14.564520640355054,
+          "min": 0.9992935030022636,
+          "max": 20.999319672991987,
+          "p50": 15.001145920003182,
+          "p95": 20.000023077194054
+        },
+        "duration_s": {
+          "n": 63,
+          "mean": 13.840354206159688,
+          "min": 0.039148921001469716,
+          "max": 20.382896338007413,
+          "p50": 14.446965943992836,
+          "p95": 19.628181761989254
+        },
+        "missed": 841
+      },
+      "errors": [],
+      "throughput": 3.6883333333333335,
+      "latency_ms": 2109.187736860118,
+      "rss_mib": 13084.642933821922,
+      "cpu_s": 6287.103886502511
+    },
+    {
+      "period": "5s",
+      "mode": "keep_running",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3507,
+      "periodic": {
+        "events": 180,
+        "success": 180,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 179,
+          "mean": 4.999997359379871,
+          "min": 4.998115844995482,
+          "max": 5.0020098719978705,
+          "p50": 5.000002358981874,
+          "p95": 5.001468752199434
+        },
+        "duration_s": {
+          "n": 180,
+          "mean": 1.0359703639103424,
+          "min": 0.23093088599853218,
+          "max": 2.2129915920086205,
+          "p50": 0.9615212005010108,
+          "p95": 1.7683020817436028
+        },
+        "missed": 0
+      },
+      "errors": [],
+      "throughput": 3.915,
+      "latency_ms": 1832.7396951999222,
+      "rss_mib": 25227.655915943684,
+      "cpu_s": 4915.226196406449
+    },
+    {
+      "period": "5s",
+      "mode": "pause_resume",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3313,
+      "periodic": {
+        "events": 53,
+        "success": 52,
+        "failure": 0,
+        "cancelled": 1,
+        "actual_start_interval_s": {
+          "n": 52,
+          "mean": 17.019209888942267,
+          "min": 9.99918944798992,
+          "max": 25.000606810004683,
+          "p50": 15.000419907504693,
+          "p95": 24.99974982329004
+        },
+        "duration_s": {
+          "n": 53,
+          "mean": 14.43362107766432,
+          "min": 6.935368823003955,
+          "max": 22.09780913501163,
+          "p50": 13.991509879007936,
+          "p95": 20.433208336192184
+        },
+        "missed": 125
+      },
+      "errors": [],
+      "throughput": 3.65,
+      "latency_ms": 2186.0920065922196,
+      "rss_mib": 13401.43065579154,
+      "cpu_s": 6347.447679599439
+    },
+    {
+      "period": "10s",
+      "mode": "keep_running",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3595,
+      "periodic": {
+        "events": 90,
+        "success": 90,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 89,
+          "mean": 9.99999630194402,
+          "min": 9.998644431005232,
+          "max": 10.001542287995107,
+          "p50": 10.000013521988876,
+          "p95": 10.00087504759431
+        },
+        "duration_s": {
+          "n": 90,
+          "mean": 1.3671597570885852,
+          "min": 0.48921931302174926,
+          "max": 2.6080242749885656,
+          "p50": 1.3478191494941711,
+          "p95": 2.104619541295688
+        },
+        "missed": 0
+      },
+      "errors": [],
+      "throughput": 4.028333333333333,
+      "latency_ms": 1778.539691014389,
+      "rss_mib": 25247.886428993428,
+      "cpu_s": 4858.61193366358
+    },
+    {
+      "period": "10s",
+      "mode": "pause_resume",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3363,
+      "periodic": {
+        "events": 45,
+        "success": 45,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 44,
+          "mean": 20.000012626409113,
+          "min": 19.998557814978994,
+          "max": 20.001671527017606,
+          "p50": 19.99991711298935,
+          "p95": 20.001303225352604
+        },
+        "duration_s": {
+          "n": 45,
+          "mean": 14.304512280868625,
+          "min": 10.204932357009966,
+          "max": 19.121165782009484,
+          "p50": 13.820733161002863,
+          "p95": 18.782289586012485
+        },
+        "missed": 45
+      },
+      "errors": [],
+      "throughput": 3.7283333333333335,
+      "latency_ms": 2088.3463402577813,
+      "rss_mib": 13068.639469630227,
+      "cpu_s": 6429.2315416057
+    },
+    {
+      "period": "30s",
+      "mode": "keep_running",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3575,
+      "periodic": {
+        "events": 30,
+        "success": 30,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 29,
+          "mean": 30.000003101689547,
+          "min": 29.99833948200103,
+          "max": 30.001119705004385,
+          "p50": 29.999955030012643,
+          "p95": 30.0008825308003
+        },
+        "duration_s": {
+          "n": 30,
+          "mean": 1.6784126017349383,
+          "min": 0.7696363599970937,
+          "max": 2.6753482059866656,
+          "p50": 1.6162287365004886,
+          "p95": 2.384544458550226
+        },
+        "missed": 0
+      },
+      "errors": [],
+      "throughput": 3.941666666666667,
+      "latency_ms": 1694.74274858126,
+      "rss_mib": 24562.50547245924,
+      "cpu_s": 4535.532503620597
+    },
+    {
+      "period": "30s",
+      "mode": "pause_resume",
+      "status": "time_limit_reached",
+      "verified": true,
+      "successful_calls": 3354,
+      "periodic": {
+        "events": 30,
+        "success": 30,
+        "failure": 0,
+        "cancelled": 0,
+        "actual_start_interval_s": {
+          "n": 29,
+          "mean": 30.000003195827393,
+          "min": 29.998505398019915,
+          "max": 30.001435429992853,
+          "p50": 30.000132685003337,
+          "p95": 30.00118450758746
+        },
+        "duration_s": {
+          "n": 30,
+          "mean": 14.189603227037393,
+          "min": 2.694353046012111,
+          "max": 21.11131635901984,
+          "p50": 14.184306828989065,
+          "p95": 19.461128246590665
+        },
+        "missed": 0
+      },
+      "errors": [],
+      "throughput": 3.7133333333333334,
+      "latency_ms": 2135.1755209137727,
+      "rss_mib": 13840.397470678654,
+      "cpu_s": 6519.659905860451
+    }
+  ]
+}
