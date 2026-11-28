@@ -1,0 +1,6 @@
+{
+  "scoped_root": true,
+  "user_request": "一组64槽常驻/暂停恢复，各一次；900s、3600s、四任务各16、uniform3-15、rss/io/cpu/tool_call_latency、整组.1s、固定代表1s、196GiB、宿主预清理+30s周期清理",
+  "privilege_answer": "allow_scoped_root",
+  "scope": "仅本轮profiler及只读核验子进程root；sync+drop_caches、196GiB限额及恢复、监控及native存储观察；普通controller/归档/Git；不安装/部署/重启/重配服务，不修改来源或其他宿主设置"
+}

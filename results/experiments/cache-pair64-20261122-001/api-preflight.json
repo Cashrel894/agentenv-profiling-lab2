@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-22T08:11:09.889590+00:00",
+  "service": {
+    "at": "2026-11-22T08:11:09.887810+00:00",
+    "health_status": 204,
+    "list_status": 200,
+    "sandboxes_count": 0,
+    "service_pid": 18339,
+    "service_active": "active"
+  },
+  "templates_status": 200,
+  "frozen_template": [
+    {
+      "templateID": "01a1d3a0-42c8-7a11-a168-5a164b160fc6",
+      "buildID": "01a1d3a0-42c8-7a11-a168-5a164b160fc6",
+      "cpuCount": 2,
+      "memoryMB": 4096,
+      "buildStatus": "ready"
+    }
+  ]
+}

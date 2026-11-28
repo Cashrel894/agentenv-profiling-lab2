@@ -1,0 +1,83 @@
+{
+  "verified_at": "2026-11-22T08:53:53.944294+00:00",
+  "profiler_head": "cdf9d31e9bc738474641f72a83f08a4fe06cc119",
+  "runtime_preparation_commit": "de9b25c",
+  "analysis_implementation_commit": "de91d4b",
+  "actual_cli_runs": 2,
+  "unexecuted_modes": [],
+  "retry_runs": 0,
+  "cases": {
+    "keep_running": {
+      "native_status": "time_limit_reached",
+      "certified_600s": true,
+      "certification_errors": [],
+      "full_scene_successful_calls": 3628,
+      "failed_calls": 0,
+      "cancelled_unfinished_calls": null,
+      "owned_ids": 1158,
+      "api_cleanup_verified": true,
+      "native_storage_verified": true,
+      "controls_restored": true,
+      "oom_deltas": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "source_unchanged": true,
+      "config_unchanged": true,
+      "service_pid_after": 18339,
+      "remaining_sandboxes_after": 0,
+      "raw_archive_verified": true,
+      "raw_files_verified": 1677,
+      "raw_archive_parts": 1,
+      "cache_pre_run_success": 1,
+      "cache_periodic_success": 24,
+      "cache_periodic_missed": 6,
+      "cgroup_io_known_coverage_s": 0.0,
+      "cgroup_io_full_window_bytes": null,
+      "raw_files_kept": true
+    },
+    "pause_resume": {
+      "native_status": "time_limit_reached",
+      "certified_600s": true,
+      "certification_errors": [],
+      "full_scene_successful_calls": 4955,
+      "failed_calls": 0,
+      "cancelled_unfinished_calls": null,
+      "owned_ids": 1574,
+      "api_cleanup_verified": true,
+      "native_storage_verified": true,
+      "controls_restored": true,
+      "oom_deltas": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "source_unchanged": true,
+      "config_unchanged": true,
+      "service_pid_after": 18339,
+      "remaining_sandboxes_after": 0,
+      "raw_archive_verified": true,
+      "raw_files_verified": 2233,
+      "raw_archive_parts": 1,
+      "cache_pre_run_success": 1,
+      "cache_periodic_success": 22,
+      "cache_periodic_missed": 8,
+      "cgroup_io_known_coverage_s": 0.0,
+      "cgroup_io_full_window_bytes": null,
+      "raw_files_kept": true
+    }
+  },
+  "analysis_sha256": "27180d9f9f7b899834c22e3b5e6d2fdb3a7f1eae540a71268aa38128b52c2bc0",
+  "report_sha256": "cb6126e364e7b0bacdfefd37f68a02b56d67c7b0960814ac3273fb280a8c80c8",
+  "human_report_curated_from": "analysis.json; raw observations and machine analysis unchanged",
+  "analysis_tests": {
+    "passed": 27,
+    "log": "analysis-pytest.log"
+  },
+  "source_or_service_installation_changes": false,
+  "local_document_links": {
+    "checked": 17,
+    "missing": []
+  }
+}

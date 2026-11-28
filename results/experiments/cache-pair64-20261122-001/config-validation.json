@@ -1,0 +1,70 @@
+{
+  "keep_running": {
+    "cache_control": {
+      "host_periodic_enabled": true,
+      "host_periodic_interval_s": 30.0,
+      "host_pre_run_enabled": true
+    },
+    "sandbox": {
+      "enabled": true,
+      "interval_s": 1.0
+    },
+    "task_counts": {
+      "tbench-ks-solver-cpp": 16,
+      "gaia-audio-analysis": 16,
+      "intercode-sql-recovery": 16,
+      "tbench-data-anonymization": 16
+    },
+    "budget_s": 900.0,
+    "sandbox_timeout_s": 3600,
+    "memory_mib": 200704,
+    "cpu_cores": null,
+    "metrics": [
+      "rss",
+      "io",
+      "cpu",
+      "tool_call_latency"
+    ],
+    "thinking_time": {
+      "mode": "uniform",
+      "value_s": null,
+      "min_s": 3.0,
+      "max_s": 15.0,
+      "seed": null
+    }
+  },
+  "pause_resume": {
+    "cache_control": {
+      "host_periodic_enabled": true,
+      "host_periodic_interval_s": 30.0,
+      "host_pre_run_enabled": true
+    },
+    "sandbox": {
+      "enabled": true,
+      "interval_s": 1.0
+    },
+    "task_counts": {
+      "tbench-ks-solver-cpp": 16,
+      "gaia-audio-analysis": 16,
+      "intercode-sql-recovery": 16,
+      "tbench-data-anonymization": 16
+    },
+    "budget_s": 900.0,
+    "sandbox_timeout_s": 3600,
+    "memory_mib": 200704,
+    "cpu_cores": null,
+    "metrics": [
+      "rss",
+      "io",
+      "cpu",
+      "tool_call_latency"
+    ],
+    "thinking_time": {
+      "mode": "uniform",
+      "value_s": null,
+      "min_s": 3.0,
+      "max_s": 15.0,
+      "seed": null
+    }
+  }
+}

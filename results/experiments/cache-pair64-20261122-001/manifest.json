@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "campaign": "cache-pair64-20261122-001",
+  "created_at": "2026-11-22T08:10:53.465145+00:00",
+  "lab_base_commit": "b6e1431a21b46499b85c274d3773081cd11c08b0",
+  "profiler": {
+    "head": "cdf9d31e9bc738474641f72a83f08a4fe06cc119",
+    "source_root": "/users/BarrinXu/agentenv-profiler/src",
+    "files": {
+      "agentenv_profiler/__init__.py": "fd8ba4c39ad6bdbbf44ed21ff64b40e446f4159871ea36af4d6541836b17940f",
+      "agentenv_profiler/__main__.py": "ac596919d41906fc1740ae54bc8f3c94fcac9c7c30621083a1c645aed1fc5cbf",
+      "agentenv_profiler/backend.py": "f20f3916cd688f8e93880aa591bc7dbb687360bd557d1f75f030fd0ca4e22ac0",
+      "agentenv_profiler/cache_control.py": "d495759fe7b153fd03671eb82320cb803fd45baf97e83972ce7a88a37c68bfac",
+      "agentenv_profiler/cgroup.py": "ecbbd9a504b50ad4e8cee458ea0d1e6420832a8f698dfbc4d8aba25d77c16871",
+      "agentenv_profiler/cgroup_io.py": "cb38e3e793f01ae58a38d779544453243c20159e444f5719230668f3fc3f2245",
+      "agentenv_profiler/config.py": "00bf80a039a9737f8b25c7385df3a982ba660528ba56287e208d81aa764f92ea",
+      "agentenv_profiler/counter_observation.py": "9c6b8ef6e2a1987b6fec7511669179a69a12fff0c67f14cae4d6961cbed6f64b",
+      "agentenv_profiler/cpu.py": "02e931726b895c30c40b4bc6b83dbb6b520613ef21c33a2b7e2a44f3aa72588f",
+      "agentenv_profiler/host_io.py": "9e4a2249594462dcab395834455143b147902a12aebfbca4ebb8a22a1575ac68",
+      "agentenv_profiler/identity_discovery.py": "fc649ecbcee02a96b19c493177f016b40df730e65303bb9f794ddb9ca3d5dac1",
+      "agentenv_profiler/io.py": "9564a74c4364dd4c65a5c72ea679f4c338827f150af50d5532287332e86cc09d",
+      "agentenv_profiler/metrics.py": "db21f414cc14d405861073f52cff6a0db8438da62d010679fb216739687937e7",
+      "agentenv_profiler/paths.py": "9896916e1fb9593807d2fc9c402129ad0778ca72b91959788f24e7f5c9123cd8",
+      "agentenv_profiler/physical_io.py": "57e22e3abe2e2b89ac36f8ee132de5bd219dfc73227274fd1f7c278de066e350",
+      "agentenv_profiler/plotting.py": "4382576fc3644ef86b16883f0a26d887f29a20a19ffab241d3544ef688751032",
+      "agentenv_profiler/report.py": "88cf5478bdabcff26aee627d7778f77018c61bcb5d03b89743eae1bc07c1ee00",
+      "agentenv_profiler/resources.py": "fdee28c06a55357f798d9337c1dfe10f3f345fa9e96850f787bb15bd24c879d5",
+      "agentenv_profiler/rss_identity.py": "d95ff2cdcefafdb3118bf4087a61c6627ecf069b95f0e2efb51fde4b90ab960d",
+      "agentenv_profiler/rss_integral.py": "1259ac92292d2d4e1350c53d5a24c72054518efd6a58cae3acf050aaa441ce6a",
+      "agentenv_profiler/runner.py": "8a0dbb4b798054741110ebca5961af8080d60c28dc43c20d30c66990de978f0b",
+      "agentenv_profiler/sampling_session.py": "4671cd04b6926c7f79e80318ebd777b2c33810136227c9a834803662c9070a57",
+      "agentenv_profiler/sandbox_cpu.py": "d7fa5f2114eb040675a6e270fdde6c3d801cfa6e6691ee4314ae487248c2cfef",
+      "agentenv_profiler/sandbox_rss.py": "becc666112a07240ecee955416c6fc9c79a38f56619b2937bebb3e8c5650bcec",
+      "agentenv_profiler/viewer.py": "dce73a760ba132f025a5289fac37c555e98975ccf842fd54efb98c13b7444fda",
+      "agentenv_profiler/web/app.js": "a979f9266881f9338ce0a6b1b517f84860024d41b1a8e1d179ee9a57507fed46",
+      "agentenv_profiler/web/index.html": "59a3efd791a4994e74d7446dcf4fd9b1ba29a9fa81e9ef895a9dc984344097fc",
+      "agentenv_profiler/web/style.css": "1f1555a0648934d0d024ce11d49ff3459e738e33b43942c231c23af6f7265850"
+    },
+    "execution": "source import via explicit sys.path under existing lab venv; no installation",
+    "analysis_helper": {
+      "path": "/users/BarrinXu/agentenv-profiler/scripts/analyze_cache_experiment.py",
+      "sha256": "f81090a6115ec30de3b25a2ceebc602c946986a5f6439247860c6d044f2dd2d4"
+    }
+  },
+  "agent_sandbox_head": "49e6e70e5d4f42f7deca6b0adbfdad26ec26bf69",
+  "authorization": {
+    "scoped_root": true,
+    "user_request": "一组64槽常驻/暂停恢复，各一次；900s、3600s、四任务各16、uniform3-15、rss/io/cpu/tool_call_latency、整组.1s、固定代表1s、196GiB、宿主预清理+30s周期清理",
+    "privilege_answer": "allow_scoped_root",
+    "scope": "仅本轮profiler及只读核验子进程root；sync+drop_caches、196GiB限额及恢复、监控及native存储观察；普通controller/归档/Git；不安装/部署/重启/重配服务，不修改来源或其他宿主设置"
+  },
+  "template_id": "01a1d3a0-42c8-7a11-a168-5a164b160fc6",
+  "configs": {
+    "keep_running": {
+      "path": "configs/experiments/cache-pair64-20261122-001/keep_running.toml",
+      "sha256": "a0c55a274ec7b97766a79a3e1547fb863043ef901ce6886654ac08b5cfe582d7"
+    },
+    "pause_resume": {
+      "path": "configs/experiments/cache-pair64-20261122-001/pause_resume.toml",
+      "sha256": "56974dd572c0a20ec0878fc91f8212e7303a70b2dc19b89e49bb2e5814dcf2e3"
+    }
+  },
+  "order": [
+    "keep_running",
+    "pause_resume"
+  ],
+  "attempts_per_mode": 1,
+  "memory_mib": 200704,
+  "sample_intervals_s": {
+    "group": 0.1,
+    "sandbox": 1.0
+  },
+  "thinking_seed": null,
+  "representative_selection_seed": 0,
+  "main_window": {
+    "warmup_after_initial_first_calls_s": 60,
+    "duration_s": 600,
+    "full_900s_results_also_reported": true
+  },
+  "stop_policy": "安全、原生业务、归档或同步失败停止后续；不补跑、不救援删除或手工恢复限额",
+  "workload_recipe_sha256": "2732c32fb1707a45252d098cb7e519a7e3a147f0d4f795283d21bd0bc98d147f",
+  "packages": {
+    "Pygments": "2.21.0",
+    "agentenv-profiler": "0.2.3",
+    "anyio": "4.16.0",
+    "attrs": "26.1.0",
+    "bracex": "3.2.2",
+    "certifi": "2026.10.23",
+    "connectrpc": "0.12.1",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "e2b": "2.63.0",
+    "e2b-dockerfile-utils": "0.1.1",
+    "fonttools": "4.68.0",
+    "h11": "0.16.0",
+    "h2": "4.4.1",
+    "hatchling": "1.27.0",
+    "hpack": "4.2.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "hyperframe": "6.1.0",
+    "idna": "3.20",
+    "iniconfig": "2.3.1",
+    "kiwisolver": "1.5.1",
+    "markdown-it-py": "4.3.0",
+    "matplotlib": "3.10.8",
+    "mdurl": "0.1.2",
+    "numpy": "2.5.5",
+    "opentelemetry-api": "1.45.2",
+    "packaging": "26.3",
+    "pathspec": "1.1.1",
+    "pillow": "13.0.0",
+    "pip": "24.0",
+    "pluggy": "1.7.0",
+    "protobuf-py": "0.6.0",
+    "protobuf-py-ext": "0.6.0",
+    "pyparsing": "3.3.3",
+    "pyqwest": "0.12.0",
+    "pytest": "9.2.0",
+    "python-dateutil": "4.0.0",
+    "rich": "15.0.0",
+    "trove-classifiers": "2026.9.21.13",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "wcmatch": "11.2"
+  },
+  "worker_sha256": "ee95cd9b86db34bf29b7f8ae9f0a8e7800f63d22d89db758744d8d39fdb5120b",
+  "lab_files": {
+    "scripts/run_cache_pair.py": "716fab0a4a3f5fb6326776a9b92f5d3f9dd4458e3e95a09457bd12a56956a6a1",
+    "scripts/cache_pair_worker.py": "ee95cd9b86db34bf29b7f8ae9f0a8e7800f63d22d89db758744d8d39fdb5120b",
+    "scripts/sandbox_lifecycle.py": "fa93da34d3ab623aa0f7f822913d415bff6edfc9c76a687706b81dfc1bd0004f",
+    "scripts/preformal_storage.py": "342e11e41c249ed78d5caedb7595219f7356ab589c149fa2ac8221894cd3e6cf",
+    "scripts/formal_runtime.py": "7c9ae3b444424c7655ce9140645ea8e09c63060cafceaba85c7fe79a4352b1de",
+    "scripts/profiler_patch.py": "40824d979f4555f94bb8cbef918c7ce4a1ea3d26963ce709d502423f169177bf",
+    "scripts/archive_formal.py": "824897e8bc23eb8d6439e42447b7c814db78c320cb2f7526c00401a706c8c048",
+    "scripts/formal_workloads.py": "4de042a8b880f1511994945b96f1e45f75f2f19b745f8a3220da4c59da18d17b"
+  },
+  "analysis_entrypoint": "scripts/analyze_cache_pair.py; analysis implementation and tests recorded in its delivery commit before analysis"
+}

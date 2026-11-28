@@ -1,0 +1,16 @@
+{
+  "configuration_scope_passed": true,
+  "missing_cpu_max_preserved_as_null": true,
+  "controls_restored_predicate_passed": true,
+  "oom_deltas": {
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "syntax_parsed": [
+    "scripts/cache_pair_worker.py",
+    "scripts/run_cache_pair.py"
+  ],
+  "created_sandboxes": 0,
+  "cache_actions": 0
+}

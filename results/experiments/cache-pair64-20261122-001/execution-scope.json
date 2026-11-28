@@ -1,0 +1,14 @@
+{
+  "measurement_scope": {
+    "pre_run_cache_clear": "每个CLI一次，发生在900秒业务deadline建立之前，耗时与证据单列",
+    "scenario": "创建、setup、工具执行、思考、换代及清理均保留原生时间轴；周期清缓存按场景启停",
+    "main_window": "全部64初代首调用完成后60秒开始，完整600秒；不缩窗",
+    "tool_latency": "不含创建/setup/销毁；包含原生pause超窗、resume、工具执行与调度",
+    "controller": "普通UID，真实API透明代理、最终逐IDGET404、归档核验和Git同步在CLI外另计",
+    "native_storage": "root只读RocksDB secondary与artifacts核查，独立新结果目录；不修改服务原库"
+  },
+  "additional_load_runs": 0,
+  "planned_cli_attempts": {"keep_running": 1, "pause_resume": 1},
+  "reuse_historical_authorization": false,
+  "install_or_service_change": false
+}

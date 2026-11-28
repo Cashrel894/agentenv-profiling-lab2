@@ -1,0 +1,831 @@
+{
+  "checked_at": "2026-11-22T12:16:30.943080+00:00",
+  "scope": "read-only retrospective investigation; no new workload, tests, API operations, privilege escalation or service changes",
+  "frozen_profiler_head": "cdf9d31e9bc738474641f72a83f08a4fe06cc119",
+  "sdk_version": "e2b 2.63.0",
+  "normal_filter": "all configured 3 steps (4 for PAGE) have successful recorded calls for the sandbox; exclude 64 unfinished deadline generations in each mode",
+  "statistics": "linear-interpolated quantiles at p*(n-1); seconds; per-generation samples are not independent experiment repeats",
+  "clock_alignment": {
+    "method": "native SDK create/kill intervals bracket matching proxy absolute-monotonic request intervals; origin lower=max(api_finished-sdk_finished), upper=min(api_started-sdk_started); midpoint used",
+    "before_api": "proxy_started - (origin + sdk_kill_started)",
+    "proxy_interval": "proxy_finished - proxy_started; includes start journal fsync, upstream DELETE and GET404; NOT pure server latency",
+    "after_api": "origin + sdk_kill_finished - proxy_finished; may include finish lock/fsync and transport delivery",
+    "origin_uncertainty": "bounds width recorded per mode; at most about2.4ms, cannot explain20s"
+  },
+  "inputs": [
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/keep_running/raw/mixed/keep_running/concurrency-64/summary.json",
+      "sha256": "ae12cfdbec77fe9b2f2a05f30b6c7f87b7bffdaac6f4d9faf17e45a63aa513bd"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/keep_running/raw/mixed/keep_running/concurrency-64/calls.jsonl",
+      "sha256": "378ca86730b67444d9288976ef33157d7b375adf2af09b1568e9528b72db03aa"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/keep_running/raw/mixed/keep_running/concurrency-64/lifecycle.jsonl",
+      "sha256": "58f31eb1dc6735b6ef7b3fe261a41cd84be64baea45eea22354949d80adb3cc7"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/keep_running/raw/mixed/keep_running/concurrency-64/cache_control.jsonl",
+      "sha256": "e582c61c77af08c18b4e9841db00bd333b921e52f56ace5fcf691bca8ff5295f"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/keep_running/lifecycle.jsonl",
+      "sha256": "045228cac2e114d56c3d3083ccffec408f22be7ecf082460dc90f862797c1fe7"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/pause_resume/raw/mixed/pause_resume/concurrency-64/summary.json",
+      "sha256": "2678f1ae6203ef9bf7f4acad9f1ddd732d1d7932e7a6026bac6c27c92d6f0efd"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/pause_resume/raw/mixed/pause_resume/concurrency-64/calls.jsonl",
+      "sha256": "85a40e119b2f1e2d38e9d025fd85c06acd9db17340f1d707338f325c3a30bd0d"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/pause_resume/raw/mixed/pause_resume/concurrency-64/lifecycle.jsonl",
+      "sha256": "ceb66e2ab3fe589314a9a6f23eb4e7cf8dbc5f8bd8a57ecb846b91be0e93e684"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/pause_resume/raw/mixed/pause_resume/concurrency-64/cache_control.jsonl",
+      "sha256": "6170444ec26105c98af12789d8e75d7215635eec48adb21103b87b08c16e05b8"
+    },
+    {
+      "path": "results/experiments/cache-pair64-20261122-001/pause_resume/lifecycle.jsonl",
+      "sha256": "5dc3a60ca0d54b370d288cb4f616dea2e9ff8d6279dbb0c0ce6bc62a38203860"
+    }
+  ],
+  "code_evidence": [
+    {
+      "path": "scripts/sandbox_lifecycle.py",
+      "sha256": "fa93da34d3ab623aa0f7f822913d415bff6edfc9c76a687706b81dfc1bd0004f"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/e2b/sandbox_async/main.py",
+      "sha256": "64e72cf31155deb9bc5491de68cae9365d179a657b05edb3e0450f29a10076fc"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/e2b/sandbox_async/sandbox_api.py",
+      "sha256": "147839fdab6d7553ef438251bb7c65bcd617b4ef2b2c54abd5a95cba53b146ee"
+    }
+  ],
+  "modes": {
+    "keep_running": {
+      "origin_bounds_monotonic_s": [
+        890004.936214401,
+        890004.938524948
+      ],
+      "origin_uncertainty_s": 0.002310546929948032,
+      "normal_complete_generation": {
+        "sdk_s": {
+          "n": 1094,
+          "mean_s": 22.263670180120716,
+          "p50_s": 21.951973075512797,
+          "p95_s": 39.072995572106436,
+          "min_s": 0.1459722649306059,
+          "max_s": 49.36985223798547
+        },
+        "before_api_s": {
+          "n": 1094,
+          "mean_s": 20.406135427512606,
+          "p50_s": 20.3178391031106,
+          "p95_s": 37.131352742697345,
+          "min_s": 0.0011552735231816769,
+          "max_s": 45.266790016554296
+        },
+        "api_s": {
+          "n": 1094,
+          "mean_s": 1.6223782279683614,
+          "p50_s": 0.6409760110545903,
+          "p95_s": 1.6235194580803993,
+          "min_s": 0.1319822910008952,
+          "max_s": 43.48044353700243
+        },
+        "after_api_s": {
+          "n": 1094,
+          "mean_s": 0.23515652463974865,
+          "p50_s": 0.00835504534188658,
+          "p95_s": 0.07495606441516413,
+          "min_s": 0.001155273406766355,
+          "max_s": 45.4664061893709
+        },
+        "cache_overlap_s": {
+          "n": 1094,
+          "mean_s": 18.132833420880004,
+          "p50_s": 17.660480629536323,
+          "p95_s": 33.851313541206764,
+          "min_s": 0,
+          "max_s": 44.32256494194735
+        }
+      },
+      "deadline_incomplete_generation": {
+        "sdk_s": {
+          "n": 64,
+          "mean_s": 0.6285222553888161,
+          "p50_s": 0.6510056905099191,
+          "p95_s": 0.8510704532556701,
+          "min_s": 0.218241096008569,
+          "max_s": 1.1333269029855728
+        },
+        "before_api_s": {
+          "n": 64,
+          "mean_s": 0.0137913883481815,
+          "p50_s": 0.016347035067155957,
+          "p95_s": 0.018845053383847697,
+          "min_s": 0.00288028665818274,
+          "max_s": 0.019089733599685133
+        },
+        "api_s": {
+          "n": 64,
+          "mean_s": 0.609968063487031,
+          "p50_s": 0.6343192715430632,
+          "p95_s": 0.8296379639941733,
+          "min_s": 0.21140024007763714,
+          "max_s": 1.1132492299657315
+        },
+        "after_api_s": {
+          "n": 64,
+          "mean_s": 0.0047628035536035895,
+          "p50_s": 0.0043740529217757285,
+          "p95_s": 0.009448590595275164,
+          "min_s": 0.0017661724705249071,
+          "max_s": 0.0124275553971529
+        },
+        "cache_overlap_s": {
+          "n": 64,
+          "mean_s": 0.5299739582005714,
+          "p50_s": 0.5399558290373534,
+          "p95_s": 0.7583161869028118,
+          "min_s": 0.09330334898550063,
+          "max_s": 1.0444727130234241
+        }
+      },
+      "normal_slow_ge10s": 989,
+      "normal_slow_ge10s_cache_overlap": 989,
+      "normal_before_api_gt5s": 1018,
+      "normal_after_api_gt5s": 12,
+      "normal_example_first": {
+        "sandbox_id": "01a20255-b920-76d2-8b39-11c94c0c8fd1",
+        "task_id": "tbench-ks-solver-cpp",
+        "slot_id": 8,
+        "iteration": 1,
+        "complete_generation": true,
+        "start_s": 31.151077910908498,
+        "finish_s": 47.651963403914124,
+        "api_start_s": 46.97454961051699,
+        "api_finish_s": 47.64653045358136,
+        "sdk_s": 16.500885493005626,
+        "before_api_s": 15.82347169960849,
+        "api_s": 0.6719808430643752,
+        "after_api_s": 0.005432950332760811,
+        "cache_overlap_s": 16.500885493005626,
+        "before_api_cache_overlap_s": 15.82347169960849,
+        "after_api_cache_overlap_s": 0.005432950332760811,
+        "last_transition": null,
+        "last_transition_success": null
+      },
+      "normal_longest": {
+        "sandbox_id": "01a20261-625e-7963-b6a2-33051f3d0f76",
+        "task_id": "tbench-data-anonymization",
+        "slot_id": 58,
+        "iteration": 16,
+        "complete_generation": true,
+        "start_s": 779.3073303019628,
+        "finish_s": 828.6771825399483,
+        "api_start_s": 779.3093703975901,
+        "api_finish_s": 783.2107763505774,
+        "sdk_s": 49.36985223798547,
+        "before_api_s": 0.002040095627307892,
+        "api_s": 3.901405952987261,
+        "after_api_s": 45.4664061893709,
+        "cache_overlap_s": 31.24929354293272,
+        "before_api_cache_overlap_s": 0,
+        "after_api_cache_overlap_s": 28.162607281352393,
+        "last_transition": null,
+        "last_transition_success": null
+      },
+      "by_task": {
+        "tbench-ks-solver-cpp": {
+          "sdk_s": {
+            "n": 272,
+            "mean_s": 23.713071036024143,
+            "p50_s": 23.27196108206408,
+            "p95_s": 37.37477935674251,
+            "min_s": 4.49877667799592,
+            "max_s": 45.703078820952214
+          },
+          "before_api_s": {
+            "n": 272,
+            "mean_s": 22.8293613965053,
+            "p50_s": 22.221505305089522,
+            "p95_s": 36.36831659433664,
+            "min_s": 0.3217260536039248,
+            "max_s": 45.19011977664195
+          },
+          "api_s": {
+            "n": 272,
+            "mean_s": 0.764364846272014,
+            "p50_s": 0.556942303548567,
+            "p95_s": 0.6960754564555827,
+            "min_s": 0.29619089898187667,
+            "max_s": 27.806820661993697
+          },
+          "after_api_s": {
+            "n": 272,
+            "mean_s": 0.11934479324682958,
+            "p50_s": 0.006637221435084939,
+            "p95_s": 0.03556083559524266,
+            "min_s": 0.0015569323441013694,
+            "max_s": 25.040751396329142
+          }
+        },
+        "gaia-audio-analysis": {
+          "sdk_s": {
+            "n": 272,
+            "mean_s": 17.517158623899057,
+            "p50_s": 16.707719682948664,
+            "p95_s": 32.46434698805678,
+            "min_s": 0.1459722649306059,
+            "max_s": 37.218636414036155
+          },
+          "before_api_s": {
+            "n": 272,
+            "mean_s": 16.88419305971697,
+            "p50_s": 16.02137328207027,
+            "p95_s": 31.822051196102983,
+            "min_s": 0.0011552735231816769,
+            "max_s": 36.61158016056288
+          },
+          "api_s": {
+            "n": 272,
+            "mean_s": 0.6152967979728333,
+            "p50_s": 0.6141557289520279,
+            "p95_s": 0.7581040343851783,
+            "min_s": 0.1319822910008952,
+            "max_s": 0.8414971790043637
+          },
+          "after_api_s": {
+            "n": 272,
+            "mean_s": 0.017668766209253055,
+            "p50_s": 0.009476874954998493,
+            "p95_s": 0.060986569197848416,
+            "min_s": 0.0018390933983027935,
+            "max_s": 0.09871078236028552
+          }
+        },
+        "intercode-sql-recovery": {
+          "sdk_s": {
+            "n": 272,
+            "mean_s": 20.399569838575726,
+            "p50_s": 19.96827905846294,
+            "p95_s": 35.5870659420907,
+            "min_s": 1.2138278589118272,
+            "max_s": 42.98624428897165
+          },
+          "before_api_s": {
+            "n": 272,
+            "mean_s": 19.27945282963671,
+            "p50_s": 19.027427896042354,
+            "p95_s": 34.609961859701436,
+            "min_s": 0.0015743436524644494,
+            "max_s": 42.21476483857259
+          },
+          "api_s": {
+            "n": 272,
+            "mean_s": 1.031157602679741,
+            "p50_s": 0.9270385834970511,
+            "p95_s": 1.0364278038498014,
+            "min_s": 0.42193487600889057,
+            "max_s": 31.98223818500992
+          },
+          "after_api_s": {
+            "n": 272,
+            "mean_s": 0.0889594062592711,
+            "p50_s": 0.008227797923609614,
+            "p95_s": 0.04437101983930914,
+            "min_s": 0.0016720594139769673,
+            "max_s": 20.660967835457996
+          }
+        },
+        "tbench-data-anonymization": {
+          "sdk_s": {
+            "n": 278,
+            "mean_s": 27.313488177914948,
+            "p50_s": 26.485349237569608,
+            "p95_s": 42.604869291966295,
+            "min_s": 0.15053145110141486,
+            "max_s": 49.36985223798547
+          },
+          "before_api_s": {
+            "n": 278,
+            "mean_s": 22.583504230018516,
+            "p50_s": 23.65777529258048,
+            "p95_s": 40.24717742126086,
+            "min_s": 0.0016024366486817598,
+            "max_s": 45.266790016554296
+          },
+          "api_s": {
+            "n": 278,
+            "mean_s": 4.025679662711868,
+            "p50_s": 0.7299495654879138,
+            "p95_s": 28.517002347932415,
+            "min_s": 0.14647215802688152,
+            "max_s": 43.48044353700243
+          },
+          "after_api_s": {
+            "n": 278,
+            "mean_s": 0.704304285184564,
+            "p50_s": 0.011113879911135882,
+            "p95_s": 1.0447836337610983,
+            "min_s": 0.001155273406766355,
+            "max_s": 45.4664061893709
+          }
+        }
+      },
+      "normal_last_transition_counts": [
+        {
+          "event": null,
+          "success": null,
+          "n": 1094
+        }
+      ],
+      "total_sdk_kill_slot_seconds": 24396.680601396947,
+      "normal_sdk_kill_slot_seconds": 24356.455177052063,
+      "proxy_gap_example": {
+        "gap": {
+          "from_s": 33.08348733151797,
+          "to_s": 46.925981646520086,
+          "gap_s": 13.842494315002114,
+          "previous_event": "delete",
+          "previous_id": "01a20255-b959-75d3-937e-2539d019f9eb",
+          "previous_api_finish_s": 47.22142578160856,
+          "next_event": "delete",
+          "cache_overlap_s": 13.842494315002114,
+          "tool_completions_inside": 22,
+          "kill_starts_inside": 22
+        },
+        "journal_rows": [
+          {
+            "event_id": 63,
+            "phase": "finished",
+            "event": "create",
+            "sandbox_id": "01a20255-bd25-7e32-bb30-ad188f0f3944",
+            "event_time_s": 1.4759508455172181
+          },
+          {
+            "event_id": 61,
+            "phase": "finished",
+            "event": "create",
+            "sandbox_id": "01a20255-bd24-7702-9a3b-e974cdf21f24",
+            "event_time_s": 1.4771650215843692
+          },
+          {
+            "event_id": 64,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-bd23-70f1-994a-4c686ca91f88",
+            "event_time_s": 18.62466406659223
+          },
+          {
+            "event_id": 65,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b959-75d3-937e-2539d019f9eb",
+            "event_time_s": 33.08348733151797
+          },
+          {
+            "event_id": 66,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b95b-7d11-ad3c-f5384dac48c9",
+            "event_time_s": 46.925981646520086
+          },
+          {
+            "event_id": 67,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b958-7e52-9468-a331d9e587fc",
+            "event_time_s": 46.92926749261096
+          },
+          {
+            "event_id": 68,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b958-7e52-9468-a3177c8c43d6",
+            "event_time_s": 46.93094901856966
+          },
+          {
+            "event_id": 69,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b94c-7191-a412-14b9729bf89a",
+            "event_time_s": 46.93268627952784
+          },
+          {
+            "event_id": 70,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b93f-7063-9bc0-becea83b03a6",
+            "event_time_s": 46.933879847521894
+          },
+          {
+            "event_id": 71,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20255-b957-7762-b55c-ad864613636b",
+            "event_time_s": 46.9360486905789
+          }
+        ]
+      },
+      "before_api_cache_overlap_fraction": 0.8184873097747871
+    },
+    "pause_resume": {
+      "origin_bounds_monotonic_s": [
+        890939.3563736639,
+        890939.35860434
+      ],
+      "origin_uncertainty_s": 0.0022306761238723993,
+      "normal_complete_generation": {
+        "sdk_s": {
+          "n": 1510,
+          "mean_s": 2.5657092228245038,
+          "p50_s": 1.5297932655084878,
+          "p95_s": 7.130436723388265,
+          "min_s": 0.17466352495830506,
+          "max_s": 12.797377993003465
+        },
+        "before_api_s": {
+          "n": 1510,
+          "mean_s": 0.6216301179053848,
+          "p50_s": 0.002012104552704841,
+          "p95_s": 3.8352773544029324,
+          "min_s": 0.0011153380619361997,
+          "max_s": 7.2850119731156155
+        },
+        "api_s": {
+          "n": 1510,
+          "mean_s": 1.8186825799133586,
+          "p50_s": 1.18472231796477,
+          "p95_s": 6.047720458457478,
+          "min_s": 0.1701562829548493,
+          "max_s": 12.250510071986355
+        },
+        "after_api_s": {
+          "n": 1510,
+          "mean_s": 0.12539652500576062,
+          "p50_s": 0.005078830930870026,
+          "p95_s": 0.7893102879228536,
+          "min_s": 0.0011153380619361997,
+          "max_s": 5.739978772005998
+        },
+        "cache_overlap_s": {
+          "n": 1510,
+          "mean_s": 2.0353933872190915,
+          "p50_s": 1.1822820435045287,
+          "p95_s": 6.730570381932194,
+          "min_s": 0,
+          "max_s": 12.797377993003465
+        }
+      },
+      "deadline_incomplete_generation": {
+        "sdk_s": {
+          "n": 64,
+          "mean_s": 0.6459110573778162,
+          "p50_s": 0.17922584054758772,
+          "p95_s": 1.7707543450582306,
+          "min_s": 0.050887880963273346,
+          "max_s": 4.275974537944421
+        },
+        "before_api_s": {
+          "n": 64,
+          "mean_s": 0.009625456339563243,
+          "p50_s": 0.010245415032841265,
+          "p95_s": 0.017869169882033017,
+          "min_s": 0.0018548499792814255,
+          "max_s": 0.019423521123826504
+        },
+        "api_s": {
+          "n": 64,
+          "mean_s": 0.6285934491115768,
+          "p50_s": 0.16262026748154312,
+          "p95_s": 1.7509489129122813,
+          "min_s": 0.036400668090209365,
+          "max_s": 4.27021046099253
+        },
+        "after_api_s": {
+          "n": 64,
+          "mean_s": 0.007692151926676161,
+          "p50_s": 0.004327818925958127,
+          "p95_s": 0.025303770659957082,
+          "min_s": 0.0017436809139326215,
+          "max_s": 0.029998119920492172
+        },
+        "cache_overlap_s": {
+          "n": 64,
+          "mean_s": 0.5189935275502648,
+          "p50_s": 0.17922584054758772,
+          "p95_s": 1.4651004630199167,
+          "min_s": 0.050887880963273346,
+          "max_s": 1.4825012469664216
+        }
+      },
+      "normal_slow_ge10s": 15,
+      "normal_slow_ge10s_cache_overlap": 14,
+      "normal_before_api_gt5s": 25,
+      "normal_after_api_gt5s": 4,
+      "normal_example_first": {
+        "sandbox_id": "01a20263-fb6e-7163-8aa5-37852d3f784c",
+        "task_id": "gaia-audio-analysis",
+        "slot_id": 28,
+        "iteration": 1,
+        "complete_generation": true,
+        "start_s": 46.351576492073946,
+        "finish_s": 47.38241457298864,
+        "api_start_s": 46.35339777707122,
+        "api_finish_s": 47.380969586083665,
+        "sdk_s": 1.030838080914691,
+        "before_api_s": 0.0018212849972769618,
+        "api_s": 1.0275718090124428,
+        "after_api_s": 0.0014449869049713016,
+        "cache_overlap_s": 1.030838080914691,
+        "before_api_cache_overlap_s": 0.0018212849972769618,
+        "after_api_cache_overlap_s": 0.0014449869049713016,
+        "last_transition": "resume",
+        "last_transition_success": true
+      },
+      "normal_longest": {
+        "sandbox_id": "01a2026f-b240-7792-81c6-dcb331318875",
+        "task_id": "tbench-data-anonymization",
+        "slot_id": 59,
+        "iteration": 25,
+        "complete_generation": true,
+        "start_s": 793.0122543149628,
+        "finish_s": 805.8096323079662,
+        "api_start_s": 799.2935024860781,
+        "api_finish_s": 801.2927584990393,
+        "sdk_s": 12.797377993003465,
+        "before_api_s": 6.281248171115294,
+        "api_s": 1.9992560129612684,
+        "after_api_s": 4.516873808926903,
+        "cache_overlap_s": 12.797377993003465,
+        "before_api_cache_overlap_s": 6.281248171115294,
+        "after_api_cache_overlap_s": 4.516873808926903,
+        "last_transition": "resume",
+        "last_transition_success": true
+      },
+      "by_task": {
+        "tbench-ks-solver-cpp": {
+          "sdk_s": {
+            "n": 381,
+            "mean_s": 3.023519162652682,
+            "p50_s": 1.879927333095111,
+            "p95_s": 7.0622667270945385,
+            "min_s": 0.18118629895616323,
+            "max_s": 12.646651732036844
+          },
+          "before_api_s": {
+            "n": 381,
+            "mean_s": 0.07617956344765461,
+            "p50_s": 0.001888082129880786,
+            "p95_s": 0.18384383711963892,
+            "min_s": 0.0011769240954890847,
+            "max_s": 5.369216561084613
+          },
+          "api_s": {
+            "n": 381,
+            "mean_s": 2.7738900570726885,
+            "p50_s": 1.5508342969696969,
+            "p95_s": 6.669235657085665,
+            "min_s": 0.1755735919578001,
+            "max_s": 12.250510071986355
+          },
+          "after_api_s": {
+            "n": 381,
+            "mean_s": 0.17344954213233826,
+            "p50_s": 0.010067081893794239,
+            "p95_s": 0.9631323220673949,
+            "min_s": 0.0013759679859504104,
+            "max_s": 5.739978772005998
+          }
+        },
+        "gaia-audio-analysis": {
+          "sdk_s": {
+            "n": 308,
+            "mean_s": 2.2914502569667046,
+            "p50_s": 1.5396301165455952,
+            "p95_s": 6.2760855613683795,
+            "min_s": 0.17466352495830506,
+            "max_s": 9.40310806396883
+          },
+          "before_api_s": {
+            "n": 308,
+            "mean_s": 0.16422434178953568,
+            "p50_s": 0.0018732435419224203,
+            "p95_s": 0.6344925713841771,
+            "min_s": 0.0011201980523765087,
+            "max_s": 5.523032089113258
+          },
+          "api_s": {
+            "n": 308,
+            "mean_s": 2.0299693659335745,
+            "p50_s": 1.451931093528401,
+            "p95_s": 5.657305952633033,
+            "min_s": 0.1701562829548493,
+            "max_s": 8.311936078011058
+          },
+          "after_api_s": {
+            "n": 308,
+            "mean_s": 0.0972565492435945,
+            "p50_s": 0.004136860428843647,
+            "p95_s": 0.6996044368948781,
+            "min_s": 0.0011153380619361997,
+            "max_s": 3.0788917370373383
+          }
+        },
+        "intercode-sql-recovery": {
+          "sdk_s": {
+            "n": 348,
+            "mean_s": 2.885577598684026,
+            "p50_s": 1.6560836154967546,
+            "p95_s": 7.922647182439684,
+            "min_s": 0.41633808403275907,
+            "max_s": 12.442737629986368
+          },
+          "before_api_s": {
+            "n": 348,
+            "mean_s": 1.113318328716894,
+            "p50_s": 0.0023301024921238422,
+            "p95_s": 4.8202784651890385,
+            "min_s": 0.0012386390008032322,
+            "max_s": 7.2850119731156155
+          },
+          "api_s": {
+            "n": 348,
+            "mean_s": 1.6723904697005048,
+            "p50_s": 1.149228017020505,
+            "p95_s": 4.790268516057401,
+            "min_s": 0.41232601506635547,
+            "max_s": 9.47751415905077
+          },
+          "after_api_s": {
+            "n": 348,
+            "mean_s": 0.09986880026662712,
+            "p50_s": 0.00464760244358331,
+            "p95_s": 0.7130626338475821,
+            "min_s": 0.0014159019337967038,
+            "max_s": 2.606091019930318
+          }
+        },
+        "tbench-data-anonymization": {
+          "sdk_s": {
+            "n": 473,
+            "mean_s": 2.140195437645969,
+            "p50_s": 1.0246965490514413,
+            "p95_s": 6.71251374839339,
+            "min_s": 0.24128628801554441,
+            "max_s": 12.797377993003465
+          },
+          "before_api_s": {
+            "n": 473,
+            "mean_s": 0.9970849655368257,
+            "p50_s": 0.010675566038116813,
+            "p95_s": 4.114328417996875,
+            "min_s": 0.0011153380619361997,
+            "max_s": 7.122703206143342
+          },
+          "api_s": {
+            "n": 473,
+            "mean_s": 1.0193152975923052,
+            "p50_s": 0.5791748510673642,
+            "p95_s": 4.069240174628791,
+            "min_s": 0.2358327949186787,
+            "max_s": 6.663723140023649
+          },
+          "after_api_s": {
+            "n": 473,
+            "mean_s": 0.12379517451683787,
+            "p50_s": 0.003306036931462586,
+            "p95_s": 0.5833062215242517,
+            "min_s": 0.0011276010191068053,
+            "max_s": 5.4667917808983475
+          }
+        }
+      },
+      "normal_last_transition_counts": [
+        {
+          "event": "resume",
+          "success": true,
+          "n": 1510
+        }
+      ],
+      "total_sdk_kill_slot_seconds": 3915.559234137181,
+      "normal_sdk_kill_slot_seconds": 3874.220926465001,
+      "proxy_gap_example": {
+        "gap": {
+          "from_s": 843.3630112030078,
+          "to_s": 851.3405079561053,
+          "gap_s": 7.977496753097512,
+          "previous_event": "delete",
+          "previous_id": "01a20270-5cc1-7221-9db4-5e97669e0d09",
+          "previous_api_finish_s": 852.9237768470775,
+          "next_event": "delete",
+          "cache_overlap_s": 7.977496753097512,
+          "tool_completions_inside": 18,
+          "kill_starts_inside": 6
+        },
+        "journal_rows": [
+          {
+            "event_id": 2864,
+            "phase": "started",
+            "event": "create",
+            "sandbox_id": null,
+            "event_time_s": 842.9702853601193
+          },
+          {
+            "event_id": 2863,
+            "phase": "finished",
+            "event": "create",
+            "sandbox_id": "01a20270-d70e-7df3-95ed-25779008b742",
+            "event_time_s": 843.0375768430531
+          },
+          {
+            "event_id": 2864,
+            "phase": "finished",
+            "event": "create",
+            "sandbox_id": "01a20270-d742-70a0-8626-1fc692f6afc4",
+            "event_time_s": 843.0843099100748
+          },
+          {
+            "event_id": 2865,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-5cc1-7221-9db4-5e97669e0d09",
+            "event_time_s": 843.3630112030078
+          },
+          {
+            "event_id": 2866,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-55fc-7442-9c1b-6c236d2d07ab",
+            "event_time_s": 851.3405079561053
+          },
+          {
+            "event_id": 2867,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-5bd2-71d3-8d41-d1e4cc3156fd",
+            "event_time_s": 851.8677766590845
+          },
+          {
+            "event_id": 2868,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-5bc4-7862-b78c-f3166ebcd075",
+            "event_time_s": 851.8725971900858
+          },
+          {
+            "event_id": 2869,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-58f4-7b00-aec1-c93dc4708e22",
+            "event_time_s": 851.8746832751203
+          },
+          {
+            "event_id": 2870,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-55cf-7bc3-a7d2-263db95a379b",
+            "event_time_s": 851.8754576020874
+          },
+          {
+            "event_id": 2871,
+            "phase": "started",
+            "event": "delete",
+            "sandbox_id": "01a20270-61a4-7482-a781-091701a415e4",
+            "event_time_s": 851.876411307021
+          }
+        ]
+      },
+      "before_api_cache_overlap_fraction": 0.7920216010003204
+    }
+  },
+  "findings": {
+    "confirmed": [
+      "keep normal SDK kill mean22.264s vs pause2.566s; chart differs materially",
+      "almost all between-mode mean difference sits before proxy timestamp, not in recorded DELETE+GET404 interval",
+      "normal pause generations all last successfully resumed before final tool call and kill; not paused-VM shortcut deletion",
+      "normal keep slow>=10s 989/989 overlap a periodic cache action; overlap alone is not causality",
+      "proxy journal recording holds a single threading.Lock across write/flush/fsync before forwarding; wait to acquire this lock is excluded from proxy timestamp",
+      "normal keep example slot8 generation1: SDK31.151-47.652s, proxy46.975-47.647s; ~15.823s before proxy interval",
+      "deadline cleanup both~0.63-0.65s, so normal generations and deadline cleanup must not be pooled for explanation"
+    ],
+    "inference": "shared synchronous proxy journal lock/fsync under IO/cache-clearing pressure is the leading explanation for the missing pre-proxy time; SDK send/transport queuing and native synchronous flush are not independently timed",
+    "not_proven": [
+      "individual handler receive, lock wait, fsync duration, true upstream send/response timings",
+      "kernel memory reclaim or VM stop is the cause of the chart20s gap",
+      "causal effect of cache clearing alone",
+      "runtime binary equivalence of .work/AgentENV-service source"
+    ],
+    "interpretation": "observed throughput includes destruction-path/measurement overhead; cannot attribute the full pause throughput advantage to pause/resume mechanism"
+  },
+  "journal_access": "ordinary journalctl lacks system service logs; no sudo attempted"
+}

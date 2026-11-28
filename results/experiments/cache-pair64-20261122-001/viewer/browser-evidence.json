@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-11-22T10:51:32.832Z",
+  "url": "http://127.0.0.1:8765/",
+  "binding": "127.0.0.1",
+  "service_name": "CachePair64Viewer",
+  "pid": 2255620,
+  "results": "results/experiments/cache-pair64-20261122-001",
+  "profiler_head": "cdf9d31e9bc738474641f72a83f08a4fe06cc119",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../agentenv-profiler/src .venv/bin/python -B -m agentenv_profiler view --results results/experiments/cache-pair64-20261122-001 --port 8765",
+  "read_only": true,
+  "agentenv_api_used": false,
+  "new_experiment_runs": 0,
+  "installed_packages": false,
+  "scenarios": [
+    {
+      "value": "keep_running/raw/mixed/keep_running/concurrency-64",
+      "text": "keep_running/raw/mixed/keep_running/concurrency-64"
+    },
+    {
+      "value": "pause_resume/raw/mixed/pause_resume/concurrency-64",
+      "text": "pause_resume/raw/mixed/pause_resume/concurrency-64"
+    }
+  ],
+  "keep_running": {
+    "configuration": "AgentEnv Profiler\n评测结果\n刷新结果\n评测场景\n实验配置\n\n执行参数来自本次实验快照；模式、并发与任务分配以当前场景为准。\n\n执行模式\n持续运行\n场景并发数\n64\n推理间隔\n均匀随机 3–15 s\n重复执行\n开启\n全局时限\n900 s\n沙箱超时\n3600 s\n启用指标\nrss / io / cpu / tool_call_latency\n整组采样间隔\nRSS 0.1 s / IO 0.1 s / CPU 0.1 s\n代表沙箱采样\n1 s · 每任务固定代表槽\n整组资源上限\nCPU 未设置 / 内存 200704 MiB\n宿主预清缓存\n开启\n宿主定时清缓存\n每 30 s\n任务分配\ntbench-ks-solver-cpp × 16\ngaia-audio-analysis × 16\nintercode-sql-recovery × 16\ntbench-data-anonymization × 16\n",
+    "resource_slots": [
+      {
+        "value": "slot:8",
+        "text": "tbench-ks-solver-cpp · 槽 8"
+      },
+      {
+        "value": "slot:28",
+        "text": "gaia-audio-analysis · 槽 28"
+      },
+      {
+        "value": "slot:45",
+        "text": "intercode-sql-recovery · 槽 45"
+      },
+      {
+        "value": "slot:49",
+        "text": "tbench-data-anonymization · 槽 49"
+      }
+    ],
+    "visual_confirmed": true,
+    "screenshot": "keep_running.jpg",
+    "screenshot_sha256": "998d1cc60dda30128819f10ba041d45d897b852b75714504cc111b845c66670b",
+    "successful_calls_visible": 3628
+  },
+  "pause_resume": {
+    "configuration": "AgentEnv Profiler\n评测结果\n刷新结果\n评测场景\n实验配置\n\n执行参数来自本次实验快照；模式、并发与任务分配以当前场景为准。\n\n执行模式\n暂停 / 恢复\n场景并发数\n64\n推理间隔\n均匀随机 3–15 s\n重复执行\n开启\n全局时限\n900 s\n沙箱超时\n3600 s\n启用指标\nrss / io / cpu / tool_call_latency\n整组采样间隔\nRSS 0.1 s / IO 0.1 s / CPU 0.1 s\n代表沙箱采样\n1 s · 每任务固定代表槽\n整组资源上限\nCPU 未设置 / 内存 200704 MiB\n宿主预清缓存\n开启\n宿主定时清缓存\n每 30 s\n任务分配\ntbench-ks-solver-cpp × 16\ngaia-audio-analysis × 16\nintercode-sql-recovery × 16\ntbench-data-anonymization × 16\n",
+    "resource_slots": [
+      {
+        "value": "slot:8",
+        "text": "tbench-ks-solver-cpp · 槽 8"
+      },
+      {
+        "value": "slot:28",
+        "text": "gaia-audio-analysis · 槽 28"
+      },
+      {
+        "value": "slot:45",
+        "text": "intercode-sql-recovery · 槽 45"
+      },
+      {
+        "value": "slot:49",
+        "text": "tbench-data-anonymization · 槽 49"
+      }
+    ],
+    "global_resource_labels": [
+      "RSS（峰值 75,732.836 MiB）",
+      "CPU占用率（峰值 8,974.555 %）",
+      "整组物理盘读取速率（峰值 4,724,019,383.963 B/s）",
+      "整组物理盘写入速率（峰值 10,928,675,326.846 B/s）"
+    ],
+    "selected_trajectory": {
+      "selected": "slot:28",
+      "zoom": "8",
+      "globalSvgs": 1,
+      "trajectorySvgs": 1,
+      "resourcePaths": 4,
+      "eventTitles": [
+        "创建\n槽：28 · 轮次：1\n沙箱：01a20263-fb6e-7163-8aa5-37852d3f784c\n开始：0.2591182090109214 s\n结束：1.0175316920503974 s\n步骤：—\n成功 · lifecycle.jsonl",
+        "初始化\n槽：28 · 轮次：1\n沙箱：01a20263-fb6e-7163-8aa5-37852d3f784c\n开始：1.5475068290252239 s\n结束：1.796169933048077 s\n步骤：—\n成功 · lifecycle.jsonl",
+        "工具调用\n槽：28 · 轮次：1\n沙箱：01a20263-fb6e-7163-8aa5-37852d3f784c\n开始：2.360634620068595 s\n结束：4.834797146962956 s\n步骤：1_decode_audio_stream\n成功 · calls.jsonl",
+        "暂停\n槽：28 · 轮次：1\n沙箱：01a20263-fb6e-7163-8aa5-37852d3f784c\n开始：4.84582854504697 s\n结束：5.708115978050046 s\n步骤：—\n成功 · lifecycle.jsonl"
+      ]
+    },
+    "visual_confirmed": true,
+    "screenshot": "pause_resume.jpg",
+    "screenshot_sha256": "9c4d8c7a7570d1f75619392cf4d316dd530b8818554ff067b72eb53283afccb0",
+    "successful_calls_visible": 4955
+  },
+  "browser_errors": {
+    "entries": [],
+    "nextSeq": 0,
+    "dropped": 0
+  },
+  "statistics_scope": "页面为原生全流程统计，不是固定600秒裁窗；600秒配对见../report.md",
+  "visual_limit": "headless WebKit截图部分中文字体缺字；DOM中文配置、标签及数值已核验；未安装字体或改宿主设置",
+  "access": "仅本机监听；远程浏览器需将该主机8765端口转发到本地。原始数据须在所指raw目录存在；本次未解压或改写结果。"
+}

@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-11-22T08:21:08.961385+00:00",
+  "lab_preparation_commit": "de9b25c",
+  "profiler_head": "cdf9d31e9bc738474641f72a83f08a4fe06cc119",
+  "files": {
+    "scripts/analyze_cache_pair.py": "627286a44196e9dce7f0ce12c48e7188edff2596627d44d5d12ed09e81cdff95",
+    "tests/test_analyze_cache_pair.py": "345ca0224e07ca8b0b03bf4379c0752044de0989e07792417c13599db541b1e6"
+  },
+  "native_analysis_helper": {
+    "path": "/users/BarrinXu/agentenv-profiler/scripts/analyze_cache_experiment.py",
+    "sha256": "f81090a6115ec30de3b25a2ceebc602c946986a5f6439247860c6d044f2dd2d4"
+  },
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q tests/test_analyze_cache_pair.py -p no:cacheprovider",
+    "passed": 27,
+    "log": "analysis-pytest.log"
+  },
+  "scope": "analysis-only identity; does not alter the frozen runtime manifest or source configuration"
+}

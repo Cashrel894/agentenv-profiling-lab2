@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-22T12:18:45.410778+00:00",
+  "mean_time_decomposition_arithmetic": "passed",
+  "clock_alignment_uncertainty_s": {
+    "keep_running": 0.002310546929948032,
+    "pause_resume": 0.0022306761238723993
+  },
+  "original_main_report_content_preserved": true,
+  "original_report_sha256": "cb6126e364e7b0bacdfefd37f68a02b56d67c7b0960814ac3273fb280a8c80c8",
+  "main_report_with_followup_sha256": "7543ada38f4c8997f11bb06a317aae513d1551a6865767ab4af070e51f942163",
+  "local_links_checked": 14,
+  "missing_links": [],
+  "high_confidence_secret_pattern_scan": "passed",
+  "raw_observations_or_original_machine_analysis_modified": false,
+  "tests_or_workloads_run": false,
+  "root_or_service_operations": false
+}

@@ -1,0 +1,5 @@
+[cache_control] clearing host cache before run
+[cache_control] host cache cleared before run
+[mixed / keep_running / concurrency=64] started
+[mixed / keep_running / concurrency=64] time_limit_reached
+Results: /users/BarrinXu/agentenv-profiling-lab/results/experiments/cache-pair64-20261122-001/keep_running/raw
